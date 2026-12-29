@@ -47,13 +47,13 @@ verringert aber das Angriffsfenster im Falle, dass der Browser an sich eine Sich
 \subsection{Der CSRF-Token}
 
 Der \ac{CSRF}-Token ist ein langer Zufallswert, den der Server erzeugt und zur
-Sitzung des Benutzers speichert, siehe \autoref{lst:csrf_example}. Der Token kann entweder direkt mit dem HTML versendet,
-falls Server-Side Rendering aktiv ist oder Seperat durch ein GET Request einmalig abgefragt werden,
-da bei einem \ac{CSRF} Angriff, der Angreifer keinen Zugriff auf Content hat.
+Sitzung des Benutzers speichert, siehe \autoref{lst:csrf_example}. Der Token kann entweder direkt mit dem \ac{HTML} versendet werden,
+falls Server-Side Rendering aktiv ist, oder separat durch einen GET-Request einmalig abgefragt werden,
+da bei einem \ac{CSRF}-Angriff der Angreifer keinen Zugriff auf Content hat.
 
 Einige Frameworks bieten ein \ac{CSRF}-Token als direkte Integration an. Dabei übernimmt das
-Framework die Verwlatung und es schleichen sich keine Fehler durch unsaubere selbstentwickelte
-Mechanisman ein.~\ac{OWASP} empfiehlt sogar den Schutz über das Framework zu realisieren~\cite{angular_csrf}.
+Framework die Verwaltung und es schleichen sich keine Fehler durch unsaubere selbstentwickelte
+Mechanismen ein. \ac{OWASP} empfiehlt sogar, den Schutz über das Framework zu realisieren~\cite{angular_csrf}.
 
 \medskip
 \noindent\begin{minipage}{\linewidth}
@@ -63,7 +63,7 @@ Mechanisman ein.~\ac{OWASP} empfiehlt sogar den Schutz über das Framework zu re
   <input type="text" name="username">
 </form>
 \end{lstlisting}
-\captionof{listing}{CSRF-Token Beispiel in einem Inputfeld}
+\captionof{listing}{\ac{CSRF}-Token-Beispiel in einem Inputfeld}
 \label{lst:csrf_example}
 \end{minipage}
 
@@ -71,8 +71,8 @@ Mechanisman ein.~\ac{OWASP} empfiehlt sogar den Schutz über das Framework zu re
 \medskip
 
 Beim Absenden kommen Cookie und Token zusammen beim Server an. Er vergleicht den
-Token mit dem, für die Session gespeicherten Wert und führt die Aktion nur aus, wenn beide
-übereinstimmen.~\autoref{fig:token} stellt eine echte und eine gefälschte
+Token mit dem für die Session gespeicherten Wert und führt die Aktion nur aus, wenn beide
+übereinstimmen. \autoref{fig:token} stellt eine echte und eine gefälschte
 Anfrage gegenüber. Entscheidend ist der Unterschied zwischen den beiden Werten. Das Cookie legt der
 Browser automatisch bei, den Token muss die Seite selbst mitschicken. Der Angreifer muss diesen Token
 zusätzlich kennen. Auslesen geht nicht, weil die Same-Origin-Policy des Browsers dies sperrt.
@@ -99,16 +99,16 @@ Cookie}~\cite{noauthor_cross-site_nodate}.
 
 \subsection{Herkunft der Anfrage prüfen}
 
-Moderne Browser senden dem Server im Header \code{Sec-Fetch-Site} mit.
-Dieses Attribut gibt an, ob eine Anfrgae von der eigenen oder von einer 
+Moderne Browser senden dem Server den Header \code{Sec-Fetch-Site} mit.
+Dieses Attribut gibt an, ob eine Anfrage von der eigenen oder von einer
 fremden Webseite gesendet wird. Der Server kann dann die Anfrage von fremden
-Webseiten filtern oder direkt ablehnen. Bei älteren Browsern gibt ein
-vergliechbares Attribut \code{Origin} oder \code{Referer}~\cite{noauthor_cross-site_nodate},
+Webseiten filtern oder direkt ablehnen. Bei älteren Browsern gibt es ein
+vergleichbares Attribut \code{Origin} oder \code{Referer}~\cite{noauthor_cross-site_nodate},
 das vom Browser im Header eingefügt wird.
 
 
-Alle Maßnahmen haben eine gemeinsame Schwachstelle. Ist die Seite anfälltig für einen
-\ac{XSS} Angriff, kann der Angreifer seinen Code direkt in der echten Seite ausführen
-und somit auch den Token und weitere Header-Attribute auslesen und manipuliert sende.
+Alle Maßnahmen haben eine gemeinsame Schwachstelle. Ist die Seite anfällig für einen
+\ac{XSS}-Angriff, kann der Angreifer seinen Code direkt in der echten Seite ausführen
+und somit auch den Token und weitere Header-Attribute auslesen und manipuliert senden.
 Daher setzt der Schutz vor \ac{CSRF} immer auch den Schutz vor \ac{XSS} voraus.
 
