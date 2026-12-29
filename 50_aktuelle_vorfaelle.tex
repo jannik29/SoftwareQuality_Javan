@@ -1,12 +1,17 @@
 Dass \ac{CSRF} real ausgenutzt wird und kein rein theoretisches Problem ist, zeigt
-der Fall der Druckverwaltung \textbf{PaperCut}. Klickte ein angemeldeter
-Administrator auf einen präparierten Link, ließen sich darüber
-Sicherheitseinstellungen ändern oder sogar Code ausführen. Die Lücke ist seit
-2023 als \ac{CVE} bekannt und wurde im Juli 2025 von der US-Behörde \ac{CISA} in den
-Katalog aktiv ausgenutzter Schwachstellen
-aufgenommen~\cite{cve_papercut,cisa_kev}. Dass \ac{CSRF} zudem kein neues Problem
-ist, zeigte sich bereits 2019 bei Facebook: Über eine \ac{CSRF}-Lücke ließ sich dort
-das Konto eines Opfers übernehmen~\cite{facebook_csrf_2019}.
+der Fall der Druckverwaltung \textbf{PaperCut}. Hier ließe sich durch ein \ac{CSRF}
+Angriff über den Administrator Token Sicherheitseinstellungen ändern und Code ausführen.
+
+Die Lücke wurde 2023 als \ac{CVE} bekannt und durch ein Update von PaperCut geschlossen 
+\cite{papercut_update}. Dennoch wrude die Lücke im Juli 2025 von der US-Behörde 
+\ac{CISA} in den Katalog aktiv ausgenutzter Schwachstellen aufgenommen
+~\cite{cve_papercut,cisa_kev}.
+Auch 2019 betrafe Facebook eine \ac{CSRF}-Lücke. Dabei konnten der Angreifer
+eine weitere Email oder Telefonnummer im Account des Opfers hinzufügen und durch
+das Zurücksetzen des Passworted den Account übernehmen.~\cite{facebook_csrf_2019}.
+
+Das Bestehenbleiben dieser Lücken liegt unterandere 
+
 
 Dass solche Lücken bestehen bleiben, liegt auch daran, dass man sich nicht auf
 den Browser verlassen kann. Gerade durch viele neue und mobile Geräte sind

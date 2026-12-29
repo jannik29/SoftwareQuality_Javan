@@ -211,6 +211,23 @@
     \field{urlyear}{2026}
   \endentry
 
+  \entry{papercut_update}{online}{}{}
+    \field{labeltitlesource}{shorttitle}
+    \field{abstract}{%
+    A summary of security fixes and patches released in the {PaperCut} June 2023 security bulletin.%
+    }
+    \field{shorttitle}{Security Bulletin}
+    \field{titleaddon}{{PaperCut}}
+    \field{title}{Security Bulletin: June 2023}
+    \verb{url}
+    \verb https://www.papercut.com/kb/Main/SecurityBulletinJune2023/
+    \endverb
+    \field{langid}{english}
+    \field{urlday}{29}
+    \field{urlmonth}{12}
+    \field{urlyear}{2026}
+  \endentry
+
   \entry{cve_papercut}{online}{}{}
     \name{author}{1}{}{%
       {{hash=N}{%
