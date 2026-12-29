@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.6.30)  29 DEC 2026 15:57
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.6.30)  29 DEC 2026 18:03
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1078,16 +1078,31 @@ Package caption Warning: The option `hypcap=true' will be ignored for this
 See the caption package documentation for explanation.
 
 ) (./40_gegenmassnahmen.tex
+
+Package caption Warning: \label without proper reference on input line 11.
+See the caption package documentation for explanation.
+
+
+LaTeX Warning: Reference `tab:schutz' on page 3 undefined on input line 5.
+
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <10> on input line 13.
+(Font)              <10> on input line 16.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <7> on input line 13.
+(Font)              <7> on input line 16.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <5> on input line 13.
- [3] [4]) (./50_aktuelle_vorfaelle.tex
+(Font)              <5> on input line 16.
+Package acronym Info: Label `acro:vgl' newly defined as it shall be overridden
+although it is yet undefined on input line 39.
+
+Package acronym Warning: Acronym vgl is not defined on input line 39.
+
+
+Package acronym Warning: Acronym vgl is not defined on input line 39.
+
+[3] [4]) (./50_aktuelle_vorfaelle.tex
 Package acronym Info: Label `acro:CISA' newly defined as it shall be overridden
 although it is yet undefined on input line 5.
-) (./60_fazit.tex) (./05_abkuerzungen.tex [5])
+) (./60_fazit.tex [5]) (./05_abkuerzungen.tex)
 Package microtype Info: Character `029' is missing
 (microtype)             in font `T1/lmr/m/sc/10.95'.
 (microtype)             Ignoring protrusion settings for this character.
@@ -1112,18 +1127,18 @@ Package logreq Info: Writing requests to '00_CSRF_Ausarbeitung.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 36651 strings out of 467525
- 686703 string characters out of 5418982
- 1358119 words of memory out of 5000000
- 64832 multiletter control sequences out of 15000+600000
- 692452 words of font info for 149 fonts, out of 8000000 for 9000
+ 36656 strings out of 467525
+ 686771 string characters out of 5418982
+ 1357979 words of memory out of 5000000
+ 64839 multiletter control sequences out of 15000+600000
+ 692369 words of font info for 148 fonts, out of 8000000 for 9000
  1143 hyphenation exceptions out of 8191
  107i,12n,110p,2004b,2371s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmbx10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmbx12.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmcsc10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmr10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmr12.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmr9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmri10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmtt10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmtt9.pfb>
-Output written on 00_CSRF_Ausarbeitung.pdf (7 pages, 283223 bytes).
+Output written on 00_CSRF_Ausarbeitung.pdf (7 pages, 284213 bytes).
 PDF statistics:
- 237 PDF objects out of 1000 (max. 8388607)
- 204 compressed objects within 3 object streams
+ 238 PDF objects out of 1000 (max. 8388607)
+ 205 compressed objects within 3 object streams
  54 named destinations out of 1000 (max. 500000)
  38493 words of extra memory for PDF output out of 42996 (max. 10000000)
 
