@@ -1,7 +1,7 @@
 Um den Angriff verhindern zu können, muss eine Gegenmaßnahme im Server integriert
 werden, die das Senden von Requests durch andere Seiten unmöglich oder erkennbar
 macht. Die \autoref{tab:schutz} zeigt drei Maßnahmen und wogegen
-diese schützen. Welcher Schutz verwendet wird, hängt von der Verwendung der Seite
+diese schützen. Welcher Schutzgrad erreicht werden sollte, hängt von der Verwendung der Seite
 und dem Nutzen ab (statische Seiten ohne POST-Befehle benötigen diesen Schutz nur sekundär).
 
 \begin{table}[htb]\centering\small
@@ -74,9 +74,10 @@ Mechanismen ein. \ac{OWASP} empfiehlt sogar, den Schutz über das Framework zu r
 Beim Absenden kommen Cookie und Token zusammen beim Server an. Er vergleicht den
 Token mit dem für die Session gespeicherten Wert und führt die Aktion nur aus, wenn beide
 übereinstimmen. \autoref{fig:token} stellt eine echte und eine gefälschte
-Anfrage gegenüber. Entscheidend ist der Unterschied zwischen den beiden Werten. Das Cookie legt der
-Browser automatisch bei (siehe \autoref{sec:einordnung}), den Token muss die Seite selbst mitschicken. Der Angreifer muss diesen Token
-zusätzlich kennen. Auslesen geht nicht, weil die Same-Origin-Policy des Browsers dies sperrt.
+Anfrage gegenüber. Der Browser hängt den Cookie 
+automatisch an (siehe \autoref{sec:einordnung}), den Token muss die Seite jedoch selbst mitschicken. 
+So muss der Angreifer zusätzlich ein Token kennen, der direkt von der Seite ausgeführt wird.
+Dabei wird Auslesen des Tokends direkt von der Seite gesperrt, weil die Same-Origin-Policy des Browsers dies verhindert.
 
 \begin{figure}[htb]\centering
 \begin{tikzpicture}[font=\small,>={Stealth[length=6pt]},

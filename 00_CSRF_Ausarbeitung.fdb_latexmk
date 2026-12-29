@@ -1,14 +1,14 @@
 # Fdb version 4
-["bibtex 00_CSRF_Ausarbeitung"] 1798574970.81731 "00_CSRF_Ausarbeitung.aux" "00_CSRF_Ausarbeitung.bbl" "00_CSRF_Ausarbeitung" 1798575410.77752 0
-  "./00_CSRF_Ausarbeitung-blx.bib" 1798575410.39753 343 bf1f0c75b5bafd473925320ac9611e26 ""
+["bibtex 00_CSRF_Ausarbeitung"] 1798576436.02057 "00_CSRF_Ausarbeitung.aux" "00_CSRF_Ausarbeitung.bbl" "00_CSRF_Ausarbeitung" 1798576460.61193 0
+  "./00_CSRF_Ausarbeitung-blx.bib" 1798576460.3079 343 bf1f0c75b5bafd473925320ac9611e26 ""
   "./literatur.bib" 1798571391.63171 5716 0bb2b9cfba2406a951c5352873a95ef6 ""
   "/usr/local/texlive/2026/texmf-dist/bibtex/bst/biblatex/biblatex.bst" 1752177141 65510 9a2a51799b543ff279b8ea2dd91ec499 ""
-  "00_CSRF_Ausarbeitung.aux" 1798575410.39433 10270 3da52affa693535f87c11e919a5abab0 "pdflatex"
+  "00_CSRF_Ausarbeitung.aux" 1798576460.3051 10270 181dc6d9adce4ca72dbb8840b50a946e "pdflatex"
   (generated)
   "00_CSRF_Ausarbeitung.bbl"
   "00_CSRF_Ausarbeitung.blg"
   (rewritten before read)
-["pdflatex"] 1798575409.1558 "/Users/jannikerb/Documents/0.2_Learning/Master/Software_Quality_Engeneering/_ABGABEN/Javan/00_CSRF_Ausarbeitung.tex" "00_CSRF_Ausarbeitung.pdf" "00_CSRF_Ausarbeitung" 1798575410.77776 0
+["pdflatex"] 1798576459.33366 "/Users/jannikerb/Documents/0.2_Learning/Master/Software_Quality_Engeneering/_ABGABEN/Javan/00_CSRF_Ausarbeitung.tex" "00_CSRF_Ausarbeitung.pdf" "00_CSRF_Ausarbeitung" 1798576460.61214 0
   "/Users/jannikerb/Documents/0.2_Learning/Master/Software_Quality_Engeneering/_ABGABEN/Javan/00_CSRF_Ausarbeitung.tex" 1798499491.36373 831 37d8904f91de73cb367b23e15abb8974 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-ec.enc" 1254269338 2375 baa924870cfb487815765f9094cf3728 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-ts1.enc" 1254269338 3031 6c4d3515bf7115d8518af1c9ab97ca44 ""
@@ -217,16 +217,16 @@
   "/usr/local/texlive/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map" 1782856626 5573038 b99aad5e4898a9034e953632f940512b ""
   "/usr/local/texlive/2026/texmf-var/web2c/pdftex/pdflatex.fmt" 1782856554 3636770 81ac5be3752e8093ab23080841b40e92 ""
   "/usr/local/texlive/2026/texmf.cnf" 1774209515 577 648cd9f92f9c0eac486f4c71c85cfbbe ""
-  "00_CSRF_Ausarbeitung.aux" 1798575410.39433 10270 3da52affa693535f87c11e919a5abab0 "pdflatex"
-  "00_CSRF_Ausarbeitung.bbl" 1798574970.9242 9775 3155d0b746e10c0b9d436356664f1314 "bibtex 00_CSRF_Ausarbeitung"
-  "00_CSRF_Ausarbeitung.out" 1798575410.39646 1077 2a275ca3e8ac9c9b9804d61755f280c4 "pdflatex"
-  "00_CSRF_Ausarbeitung.run.xml" 1798575410.39813 2695 d3ec135a276a6a569d7e18abe5744a98 "pdflatex"
+  "00_CSRF_Ausarbeitung.aux" 1798576460.3051 10270 181dc6d9adce4ca72dbb8840b50a946e "pdflatex"
+  "00_CSRF_Ausarbeitung.bbl" 1798576436.15222 9775 3155d0b746e10c0b9d436356664f1314 "bibtex 00_CSRF_Ausarbeitung"
+  "00_CSRF_Ausarbeitung.out" 1798576460.30699 1077 2a275ca3e8ac9c9b9804d61755f280c4 "pdflatex"
+  "00_CSRF_Ausarbeitung.run.xml" 1798576460.30842 2695 d3ec135a276a6a569d7e18abe5744a98 "pdflatex"
   "00_CSRF_Ausarbeitung.tex" 1798499491.36373 831 37d8904f91de73cb367b23e15abb8974 ""
   "05_abkuerzungen.tex" 1798551993.72075 600 0d5d9bd4ab95749a8022736e67c0b2d7 ""
   "10_Einordnung_Problemstellung.tex" 1798570252.57861 2610 6f0391ff8861fcc8bda2992994afed0e ""
   "20_funktionsweise.tex" 1798574417.96383 3166 d9a83a04c708bddb7ec3e025bcd21cf6 ""
-  "30_praxisbeispiel.tex" 1798575408.94641 3668 38f653df726f9c20a252b4e0e81374d3 ""
-  "40_gegenmassnahmen.tex" 1798575408.95531 6266 629d0948eb58054219d42454787c581a ""
+  "30_praxisbeispiel.tex" 1798576136.4279 3667 0a0ebf4dfa3c1ab5540191fc0fd81dc7 ""
+  "40_gegenmassnahmen.tex" 1798576459.15131 6316 517ae254a066c2b234e1aae9d676a792 ""
   "50_aktuelle_vorfaelle.tex" 1798574106.60108 1227 ca9101835ac877d5f236644f5b42cad4 ""
   "60_fazit.tex" 1798575408.96449 1010 2781c548bb1cba46748631d925a7b98c ""
   "_imports.tex" 1798568258.11643 2406 0d16d0eff49aa051c6a8c97fab13630f ""
