@@ -1,13 +1,15 @@
-\ac{CSRF} nutzt aus, dass der Browser das Cookie automatisch mitschickt und der
-Server das für den Willen des Benutzers hält. Ein Entwickler sollte deshalb nie
-zulassen, dass sein Server eine Anfrage allein wegen des Cookies ausführt. Er
-braucht eine zweite Prüfung, die eine fremde Seite nicht liefern kann: einen
-\ac{CSRF}-Token, ergänzt um eine Herkunftsprüfung, wobei GET-Anfragen nur lesen
-dürfen. Ergänzend sollten Sitzungs-Cookies nicht zu lange gültig bleiben; das ist
-kein Schutz, aber eine Prävention, die das Angriffsfenster verkleinert.
+\ac{CSRF} nutzt ein Feature des Browsers aus, bei dem der Cookie der Quelle direkt
+an einen Request angehängt wird, sobald er an die Quelle gesendet wird.
+Ein Entwickler sollte deshalb nie zulassen, dass sein Server eine Anfrage 
+allein wegen des Cookies ausführt. Es wird eine zweite Prüfung benötigt, etwa
+ein \ac{CSRF}-Token, ergänzt um eine Herkunftsprüfung, wobei GET-Anfragen nur lesen
+dürfen. Ergänzend sollten präventiv Sitzungs-Cookies nicht zu lange gültig bleiben,
+um das Angriffsfenster zu verringern.
 
 Verlassen sollte er sich dabei nicht auf die Schutzmechanismen aktueller Browser,
 denn auf seine Seite greifen vielleicht auch ältere Geräte mit veralteten
-Browsern zu. Für die Softwarequalität heißt das: Der Schutz gehört getestet, am
-besten auch mit abgeschalteten Browser-Schutzmechanismen, um zu prüfen, ob der
-Server die gefälschte Anfrage auch dann noch selbst ablehnt.
+Browsern zu. 
+Hierzu sollte der Entwickler seine Softwarequalität mit abgeschalteten
+Browser-Schutzmechanismen überprüfen und sichergehen, dass ein GET-Request
+keine Aktion ausführt, da bei \code{SameSite=Lax} dennoch der Cookie bei einem GET-Request
+von einer anderen Quelle an das Ziel durch den Browser angehängt wird.

@@ -1,22 +1,19 @@
 Dass \ac{CSRF} real ausgenutzt wird und kein rein theoretisches Problem ist, zeigt
-der Fall der Druckverwaltung \textbf{PaperCut}. Hier ließe sich durch ein \ac{CSRF}
-Angriff über den Administrator Token Sicherheitseinstellungen ändern und Code ausführen.
+der Fall der Druckverwaltung \textbf{PaperCut}. Hier ließe sich durch einen \ac{CSRF}-Angriff über den Administrator-Token Sicherheitseinstellungen ändern und Code ausführen.
 
 Die Lücke wurde 2023 als \ac{CVE} bekannt und durch ein Update von PaperCut geschlossen 
-\cite{papercut_update}. Dennoch wrude die Lücke im Juli 2025 von der US-Behörde 
+\cite{papercut_update}. Dennoch wurde die Lücke im Juli 2025 von der US-Behörde 
 \ac{CISA} in den Katalog aktiv ausgenutzter Schwachstellen aufgenommen
 ~\cite{cve_papercut,cisa_kev}.
-Auch 2019 betrafe Facebook eine \ac{CSRF}-Lücke. Dabei konnten der Angreifer
-eine weitere Email oder Telefonnummer im Account des Opfers hinzufügen und durch
-das Zurücksetzen des Passworted den Account übernehmen.~\cite{facebook_csrf_2019}.
+Auch 2019 betraf Facebook eine \ac{CSRF}-Lücke. Dabei konnte der Angreifer
+eine weitere E-Mail oder Telefonnummer im Account des Opfers hinzufügen und durch
+das Zurücksetzen des Passworts den Account übernehmen~\cite{facebook_csrf_2019}.
 
-Das Bestehenbleiben dieser Lücken liegt unterandere 
+Dass solche Lücken bestehen bleiben, liegt zum Teil daran, dass man sich nicht 
+immer auf die Sicherheitsmechanismen des Browsers verlassen kann.
+Gerade durch viele neue und mobile Geräte sind
+unterschiedliche Browser und Versionen im Einsatz, die diese Mechanismen nicht
+immer vollumfänglich integriert haben.
 
-
-Dass solche Lücken bestehen bleiben, liegt auch daran, dass man sich nicht auf
-den Browser verlassen kann. Gerade durch viele neue und mobile Geräte sind
-unterschiedliche Browser und Versionen im Einsatz, die ein Cookie anders
-behandeln. Geschützt hätte PaperCut eine serverseitige Maßnahme:
-\code{SameSite=Strict}, falls nicht ohnehin gesetzt, vor allem aber eine
-Herkunftsprüfung oder, noch konsequenter, ein \ac{CSRF}-Token zusammen mit der Regel,
-dass GET-Anfragen nur lesen.
+Geschützt hätte PaperCut vor allem das Setzen des Attributs \code{SameSite=Strict}
+mit einer zusätzlichen Herkunftsprüfung.
