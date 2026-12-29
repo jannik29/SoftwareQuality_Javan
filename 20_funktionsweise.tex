@@ -42,15 +42,15 @@ durch. \\
 \begin{samepage}
 Für einen erfolgreichen Angriff müssen drei Dinge erfüllt sein:
 \begin{itemize}[nosep,itemsep=3pt,leftmargin=1.4em]
-\item \textbf{Die Anfrage löst eine Aktion aus} ein GET Request würde dem Angreifer
- nichts nützen, da dieser die Anwort nicht direkt sieht. Er muss also eine Aktion auslösen
+\item \textbf{Die Anfrage löst eine Aktion aus.} Ein GET-Request würde dem Angreifer
+ nichts nützen, da dieser die Antwort nicht direkt sieht. Er muss also eine Aktion auslösen.
 
-\item \textbf{Die Servervalidierung wird nur durch den Cookie erreicht.} Würde die Seite
- zusätzlich dem Cookie noch eine andere Überprüfung mitsenden, würde der Angriff auffallen,
- weil der Flag im Request fehlen würde. 
+\item \textbf{Die Servervalidierung wird nur durch das Cookie erreicht.} Würde die Seite
+ zusätzlich zum Cookie noch eine andere Überprüfung mitsenden, würde der Angriff auffallen,
+ weil das Flag im Request fehlen würde.
 
-\item \textbf{Die API Request sind bekannt.} Der Angriffer muss den Request,
- also den Endpoint und den Body des Request kennen, sonst würde die Anfrage fehlschlagen.
+\item \textbf{Die API-Requests sind bekannt.} Der Angreifer muss den Request,
+ also den Endpoint und den Body des Requests kennen, sonst würde die Anfrage fehlschlagen.
 
 \end{itemize}
 \end{samepage}

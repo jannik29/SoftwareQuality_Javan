@@ -73,16 +73,16 @@ rendert. Dort wird der folgende Angriffscode eingefügt
 \medskip
 \medskip
 
-Sobald ein angemeldeter Benutzer die Seite öffnet, sieht er das Gewinnspiel
-Im Hintergrund wird das Skript schon gesendet ohne das der Benutzer eine Aktion
+Sobald ein angemeldeter Benutzer die Seite öffnet, sieht er das Gewinnspiel.
+Im Hintergrund wird das Skript schon gesendet, ohne dass der Benutzer eine Aktion
 aktiv auslösen muss. Der Browser hängt alsbald das Session-Cookie automatisch an
 und der Benutzername ändert sich zu \code{CSRF\_Pwned}.
 Dieses Verfahren ließe sich auch mit anderen Aktionen ausführen, die lediglich
 mit dem Session-Cookie abgesichert sind.
 
 Dass der Angriff mit Standardeinstellungen eines aktuellen Browsers scheitert
-und erst nach dem Abschalten der Sicherheit gelingt dient zwas als Schutz gegen \ac{CSRF}, 
-heißt nicht, dass der Server sicher ist. Die Sicherheit ist dennoch in den Händen der
-Entwickler, da veraltete Browserversionen oder macnhe Embedded-Gerät diesen Schutz
+und erst nach dem Abschalten der Sicherheit gelingt, dient zwar als Schutz gegen \ac{CSRF},
+heißt aber nicht, dass der Server sicher ist. Die Sicherheit ist dennoch in den Händen der
+Entwickler, da veraltete Browserversionen oder manche Embedded-Geräte diesen Schutz
 nicht direkt integriert haben. Auf diesen Geräten bliebe die Lücke im Server bestehen.
-Dafür gibt es einige Maßnahmen die das Kapitel~\ref{sec:massnahmen} zeigt.
+Dafür gibt es einige Maßnahmen, die Kapitel~\ref{sec:massnahmen} zeigt.

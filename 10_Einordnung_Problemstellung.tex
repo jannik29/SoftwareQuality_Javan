@@ -6,11 +6,11 @@ wie lange ein Cookie valide ist, kann durch die Entwickler der Webseite und
 teilweise auch durch den Benutzer bestimmt werden.
 
 CSRF nutzt dies aus und bringt den Browser eines angemeldeten Benutzers dazu,
-ungewollt eine Anfrage die eine Aktion auslöst an eine andere Seite zu 
+ungewollt eine Anfrage, die eine Aktion auslöst, an eine andere Seite zu
 senden~\cite{noauthor_cross-site_nodate}.
-Anders als ebi XSS funktioniert diese Angriffsmethode nur bei Requests die eine Aktion
+Anders als bei XSS funktioniert diese Angriffsmethode nur bei Requests, die eine Aktion
 auslösen. Der Angreifer kann nicht direkt mitlesen und erhält auch keinen direkten
-Hinweis ob sein Angriff funktioniert hat.
+Hinweis, ob sein Angriff funktioniert hat.
 
 Das Cookie wird von dem Browser mit einer Verknüpfung zur Domain gespeichert.
 Dies wurde im Standard \ac{RFC} 6265 (siehe \cite{barth_http_2011}) festgelegt
@@ -48,5 +48,5 @@ Set-Cookie: session=abc123; Domain=bank.example; Secure; HttpOnly
 
 In der MITRE-Rangliste der gefährlichsten
 Schwachstellen lag \ac{CSRF} 2025 auf Platz~3~\cite{mitre_cwe25}. 2026 rutschte
-die Schwachstelleauf Platz 44 zurück. Dennoch wurden 2026 bei \ac{CSRF} noch
-1.272 CVE-Einträge zugeordnet~\cite{mitre_cwe26}
+die Schwachstelle auf Platz 44 zurück. Dennoch wurden 2026 bei \ac{CSRF} noch
+1.272 CVE-Einträge zugeordnet~\cite{mitre_cwe26}.
