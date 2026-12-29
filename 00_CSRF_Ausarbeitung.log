@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.6.30)  29 DEC 2026 21:09
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.6.30)  29 DEC 2026 21:16
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1118,15 +1118,15 @@ Package logreq Info: Writing requests to '00_CSRF_Ausarbeitung.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 36641 strings out of 467525
- 686680 string characters out of 5418982
+ 36640 strings out of 467525
+ 686665 string characters out of 5418982
  1357057 words of memory out of 5000000
- 64833 multiletter control sequences out of 15000+600000
+ 64832 multiletter control sequences out of 15000+600000
  691994 words of font info for 144 fonts, out of 8000000 for 9000
  1143 hyphenation exceptions out of 8191
  107i,12n,110p,2004b,2371s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmbx10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmbx12.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmcsc10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmr10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmr12.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmr9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmri10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmtt10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmtt9.pfb>
-Output written on 00_CSRF_Ausarbeitung.pdf (6 pages, 282198 bytes).
+Output written on 00_CSRF_Ausarbeitung.pdf (6 pages, 282156 bytes).
 PDF statistics:
  226 PDF objects out of 1000 (max. 8388607)
  195 compressed objects within 2 object streams
