@@ -71,19 +71,14 @@
   \endentry
 
   \entry{mitre_cwe25}{online}{}{}
-    \name{author}{1}{}{%
-      {{hash=M}{%
-         family={{MITRE}},
-         familyi={M\bibinitperiod},
-      }}%
-    }
-    \strng{namehash}{M1}
-    \strng{fullhash}{M1}
-    \field{labelnamesource}{author}
     \field{labeltitlesource}{title}
-    \field{title}{2025 {CWE} Top 25 Most Dangerous Software Weaknesses}
+    \field{title}{{CWE} - 2025 {CWE} Top 25 Most Dangerous Software Weaknesses}
     \verb{url}
-    \verb https://cwe.mitre.org/top25/archive/2025/2025_cwe_top25.html
+    \verb https://cwe.mitre.org/top25/archive/2025/2025_top25_list.html
+    \endverb
+    \verb{file}
+    \verb CWE - 2025 CWE Top 25 Most Dangerous Software Weaknesses:/Users/janni
+    \verb kerb/Zotero/storage/B35QPXEW/2025_top25_list.html:text/html
     \endverb
     \field{urlday}{29}
     \field{urlmonth}{12}
@@ -91,19 +86,14 @@
   \endentry
 
   \entry{mitre_cwe26}{online}{}{}
-    \name{author}{1}{}{%
-      {{hash=M}{%
-         family={{MITRE}},
-         familyi={M\bibinitperiod},
-      }}%
-    }
-    \strng{namehash}{M1}
-    \strng{fullhash}{M1}
-    \field{labelnamesource}{author}
     \field{labeltitlesource}{title}
-    \field{title}{2026 {CWE} Top 25 -- Key Insights}
+    \field{title}{{CWE} - 2026 {CWE} Top 25 Most Dangerous Software Weaknesses}
     \verb{url}
     \verb https://cwe.mitre.org/top25/archive/2026/2026_key_insights.html
+    \endverb
+    \verb{file}
+    \verb CWE - 2026 CWE Top 25 Most Dangerous Software Weaknesses:/Users/janni
+    \verb kerb/Zotero/storage/5SMWY2MN/2026_key_insights.html:text/html
     \endverb
     \field{urlday}{29}
     \field{urlmonth}{12}
@@ -205,20 +195,16 @@
     \field{urlyear}{2026}
   \endentry
 
-  \entry{django_csrf}{online}{}{}
-    \name{author}{1}{}{%
-      {{hash=D}{%
-         family={{Django Software Foundation}},
-         familyi={D\bibinitperiod},
-      }}%
-    }
-    \strng{namehash}{D1}
-    \strng{fullhash}{D1}
-    \field{labelnamesource}{author}
+  \entry{angular_csrf}{online}{}{}
     \field{labeltitlesource}{title}
-    \field{title}{Cross Site Request Forgery protection}
+    \field{title}{Angular - {HTTP} client - Security: Cross-Site Request Forgery ({XSRF}) protection}
     \verb{url}
-    \verb https://docs.djangoproject.com/en/5.2/ref/csrf/
+    \verb https://v17.angular.io/guide/http-security-xsrf-protection
+    \endverb
+    \verb{file}
+    \verb Angular - HTTP client - Security\: Cross-Site Request Forgery (XSRF)
+    \verb protection:/Users/jannikerb/Zotero/storage/YRJQTVR9/http-security-xsr
+    \verb f-protection.html:text/html
     \endverb
     \field{urlday}{29}
     \field{urlmonth}{12}
