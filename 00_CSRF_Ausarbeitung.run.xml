@@ -85,7 +85,6 @@
     </requires>
     <requires type="editable">
       <file>literatur.bib</file>
-      <file>literatur_ai.bib</file>
     </requires>
     <requires type="static">
       <file>biblatex.bst</file>
