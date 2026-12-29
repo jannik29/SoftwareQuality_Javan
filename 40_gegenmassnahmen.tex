@@ -33,7 +33,7 @@ mitgeschickt.
 Um dieses Problem zu beheben, kann ein DNS-Server mit zwei Subdomains angelegt werden.
 Dabei vergleicht \code{SameSite=Strict} nur die Domain an sich.
 Alternativ kann auch ein \ac{CSRF}-Token, womit die Herkunft bestimmt werden kann,
-Abhilfe schaffen (vgl.~\autoref{sec:csrf_token}).
+Abhilfe schaffen.
 
 Des Weiteren bietet die Einhaltung der \ac{API}-Befehle eine weitere Schutzmaßnahme.
 So soll ein GET-Request keine Aktion ausführen können und nur Content lesen. Das ist gerade bei
@@ -72,7 +72,7 @@ Mechanisman ein.~\ac{OWASP} empfiehlt sogar den Schutz über das Framework zu re
 
 Beim Absenden kommen Cookie und Token zusammen beim Server an. Er vergleicht den
 Token mit dem, für die Session gespeicherten Wert und führt die Aktion nur aus, wenn beide
-übereinstimmen. Abbildung~\ref{fig:token} stellt eine echte und eine gefälschte
+übereinstimmen.~\autoref{fig:token} stellt eine echte und eine gefälschte
 Anfrage gegenüber. Entscheidend ist der Unterschied zwischen den beiden Werten. Das Cookie legt der
 Browser automatisch bei, den Token muss die Seite selbst mitschicken. Der Angreifer muss diesen Token
 zusätzlich kennen. Auslesen geht nicht, weil die Same-Origin-Policy des Browsers dies sperrt.

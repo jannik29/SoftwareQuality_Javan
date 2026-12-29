@@ -47,13 +47,14 @@ username=SuperUser
 
 Im Quellcode ist zu sehen, dass der Server den Benutzer dabei
 nur über das Cookie \code{token} erkennt und den Namen danach sofort
-übernimmt~\cite{juice_source}. Damit sind alle drei Bedingungen aus
-Kapitel~\ref{sec:funktionsweise} erfüllt.
+übernimmt~\cite{juice_source}. Der CSRF-Token, der bei einem Request
+an den Server mitgesendet wird ist somit unbrauchbar. Damit sind alle 
+drei Bedingungen aus~\autoref{sec:funktionsweise} erfüllt.
 
 Für die Attacke auf den Juice Shop wird die Seite
 \texttt{https://htmledit.squarefree.com/} genutzt, die \ac{HTML} live im Browser
 rendert. Dort wird der folgende Angriffscode eingefügt
-(siehe Listing~\ref{lst:angriff}).
+(siehe~\autoref{lst:angriff}).
 
 \medskip
 \noindent\begin{minipage}{\linewidth}
@@ -85,4 +86,4 @@ und erst nach dem Abschalten der Sicherheit gelingt, dient zwar als Schutz gegen
 heißt aber nicht, dass der Server sicher ist. Die Sicherheit ist dennoch in den Händen der
 Entwickler, da veraltete Browserversionen oder manche Embedded-Geräte diesen Schutz
 nicht direkt integriert haben. Auf diesen Geräten bliebe die Lücke im Server bestehen.
-Dafür gibt es einige Maßnahmen, die Kapitel~\ref{sec:massnahmen} zeigt.
+Dafür gibt es einige Maßnahmen, die~\autoref{sec:massnahmen} zeigt.

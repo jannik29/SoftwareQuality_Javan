@@ -22,7 +22,7 @@ automatisch bei.}\label{fig:ablauf}
 \end{figure}
 
 Der Angriff erfolgt zunächst von einer harmlos wirkenden Seite, womit viele
-nicht rechnen. Nutzen wir das Beispiel aus Abbildung~\ref{fig:ablauf}. Hier ist
+nicht rechnen. Nutzen wir das Beispiel aus~\autoref{fig:ablauf}. Hier ist
 der Ausgangspunkt, dass der Benutzer zuerst auf der Webseite seiner Bank war, um
 dort sein Konto zu überprüfen. Als Nächstes öffnet er einen neuen Tab und
 besucht die Seite \texttt{evil.example}. Den Tab, in dem seine Bank offen war,
@@ -33,7 +33,7 @@ Das wurde erreicht, indem der Angreifer auf der Seite \texttt{evil.example} ein
 verstecktes Formular und ein Skript mitsendet. Das Skript wird automatisch
 ausgeführt und schickt das Formular als POST-Request mit einer Überweisung an
 die Bank \texttt{bank.example}. Da die Anmeldung durch Cookies realisiert ist
-und der Browser, wie in Abschnitt~\ref{sec:einordnung} beschrieben, die Cookies
+und der Browser, wie in~\autoref{sec:einordnung} beschrieben, die Cookies
 automatisch der Domain des Requests zuordnet, wird auch der Request, der durch
 den Besuch von \texttt{evil.example} ausgelöst wurde, bei \texttt{bank.example}
 mit dem Cookie validiert. Wenn nun das Cookie noch valide ist, geht der Request

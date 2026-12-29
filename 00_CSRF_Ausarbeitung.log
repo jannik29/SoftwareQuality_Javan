@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.6.30)  29 DEC 2026 19:35
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.6.30)  29 DEC 2026 19:46
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1070,11 +1070,11 @@ LaTeX Font Info:    External font `lmex10' loaded for size
 LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <6> on input line 43.
 Package acronym Info: Label `acro:HTML' newly defined as it shall be overridden
-although it is yet undefined on input line 54.
+although it is yet undefined on input line 55.
 
 
 Package caption Warning: The option `hypcap=true' will be ignored for this
-(caption)                particular \caption on input line 69.
+(caption)                particular \caption on input line 70.
 See the caption package documentation for explanation.
 
 ) (./40_gegenmassnahmen.tex
@@ -1118,18 +1118,18 @@ Package logreq Info: Writing requests to '00_CSRF_Ausarbeitung.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 36626 strings out of 467525
- 686341 string characters out of 5418982
- 1356985 words of memory out of 5000000
+ 36630 strings out of 467525
+ 686383 string characters out of 5418982
+ 1357985 words of memory out of 5000000
  64827 multiletter control sequences out of 15000+600000
- 691640 words of font info for 140 fonts, out of 8000000 for 9000
+ 691806 words of font info for 142 fonts, out of 8000000 for 9000
  1143 hyphenation exceptions out of 8191
  107i,12n,110p,2004b,2371s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmbx10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmbx12.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmcsc10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmr10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmr12.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmr9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmri10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmtt10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmtt9.pfb>
-Output written on 00_CSRF_Ausarbeitung.pdf (6 pages, 281247 bytes).
+Output written on 00_CSRF_Ausarbeitung.pdf (6 pages, 281206 bytes).
 PDF statistics:
- 221 PDF objects out of 1000 (max. 8388607)
- 190 compressed objects within 2 object streams
+ 220 PDF objects out of 1000 (max. 8388607)
+ 189 compressed objects within 2 object streams
  52 named destinations out of 1000 (max. 500000)
  38477 words of extra memory for PDF output out of 42996 (max. 10000000)
 
