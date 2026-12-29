@@ -1,0 +1,387 @@
+{
+  "datum": "2026-12-22",
+  "browser": {
+    "Chrome": "Chrome/147.0.7727.138",
+    "Firefox": "Firefox/162.0.1"
+  },
+  "zeilen": [
+    {
+      "browser": "Chrome",
+      "schutz": "ohne Attribut, Cookie frisch",
+      "angriff": "POST cross-site",
+      "erfolgreich": true,
+      "antwort": "E-Mail-Adresse geaendert"
+    },
+    {
+      "browser": "Chrome",
+      "schutz": "ohne Attribut, Cookie frisch",
+      "angriff": "GET cross-site",
+      "erfolgreich": true,
+      "antwort": "E-Mail-Adresse geaendert"
+    },
+    {
+      "browser": "Chrome",
+      "schutz": "ohne Attribut, Cookie frisch",
+      "angriff": "POST same-site",
+      "erfolgreich": true,
+      "antwort": "E-Mail-Adresse geaendert"
+    },
+    {
+      "browser": "Chrome",
+      "schutz": "ohne Attribut, Cookie frisch",
+      "angriff": "legitime Nutzung",
+      "erfolgreich": true
+    },
+    {
+      "browser": "Chrome",
+      "schutz": "ohne Attribut, Cookie > 2 min",
+      "angriff": "POST cross-site",
+      "erfolgreich": false,
+      "antwort": "Nicht angemeldet"
+    },
+    {
+      "browser": "Chrome",
+      "schutz": "ohne Attribut, Cookie > 2 min",
+      "angriff": "GET cross-site",
+      "erfolgreich": true,
+      "antwort": "E-Mail-Adresse geaendert"
+    },
+    {
+      "browser": "Chrome",
+      "schutz": "ohne Attribut, Cookie > 2 min",
+      "angriff": "POST same-site",
+      "erfolgreich": true,
+      "antwort": "E-Mail-Adresse geaendert"
+    },
+    {
+      "browser": "Chrome",
+      "schutz": "ohne Attribut, Cookie > 2 min",
+      "angriff": "legitime Nutzung",
+      "erfolgreich": true
+    },
+    {
+      "browser": "Chrome",
+      "schutz": "SameSite=Lax",
+      "angriff": "POST cross-site",
+      "erfolgreich": false,
+      "antwort": "Nicht angemeldet"
+    },
+    {
+      "browser": "Chrome",
+      "schutz": "SameSite=Lax",
+      "angriff": "GET cross-site",
+      "erfolgreich": true,
+      "antwort": "E-Mail-Adresse geaendert"
+    },
+    {
+      "browser": "Chrome",
+      "schutz": "SameSite=Lax",
+      "angriff": "POST same-site",
+      "erfolgreich": true,
+      "antwort": "E-Mail-Adresse geaendert"
+    },
+    {
+      "browser": "Chrome",
+      "schutz": "SameSite=Lax",
+      "angriff": "legitime Nutzung",
+      "erfolgreich": true
+    },
+    {
+      "browser": "Chrome",
+      "schutz": "SameSite=Strict",
+      "angriff": "POST cross-site",
+      "erfolgreich": false,
+      "antwort": "Nicht angemeldet"
+    },
+    {
+      "browser": "Chrome",
+      "schutz": "SameSite=Strict",
+      "angriff": "GET cross-site",
+      "erfolgreich": false,
+      "antwort": "Nicht angemeldet"
+    },
+    {
+      "browser": "Chrome",
+      "schutz": "SameSite=Strict",
+      "angriff": "POST same-site",
+      "erfolgreich": true,
+      "antwort": "E-Mail-Adresse geaendert"
+    },
+    {
+      "browser": "Chrome",
+      "schutz": "SameSite=Strict",
+      "angriff": "legitime Nutzung",
+      "erfolgreich": true
+    },
+    {
+      "browser": "Chrome",
+      "schutz": "HMAC-Token",
+      "angriff": "POST cross-site",
+      "erfolgreich": false,
+      "antwort": "CSRF-Token ungueltig"
+    },
+    {
+      "browser": "Chrome",
+      "schutz": "HMAC-Token",
+      "angriff": "GET cross-site",
+      "erfolgreich": true,
+      "antwort": "E-Mail-Adresse geaendert"
+    },
+    {
+      "browser": "Chrome",
+      "schutz": "HMAC-Token",
+      "angriff": "POST same-site",
+      "erfolgreich": false,
+      "antwort": "CSRF-Token ungueltig"
+    },
+    {
+      "browser": "Chrome",
+      "schutz": "HMAC-Token",
+      "angriff": "legitime Nutzung",
+      "erfolgreich": true
+    },
+    {
+      "browser": "Chrome",
+      "schutz": "Fetch Metadata",
+      "angriff": "POST cross-site",
+      "erfolgreich": false,
+      "antwort": "Fremde Herkunft"
+    },
+    {
+      "browser": "Chrome",
+      "schutz": "Fetch Metadata",
+      "angriff": "GET cross-site",
+      "erfolgreich": true,
+      "antwort": "E-Mail-Adresse geaendert"
+    },
+    {
+      "browser": "Chrome",
+      "schutz": "Fetch Metadata",
+      "angriff": "POST same-site",
+      "erfolgreich": false,
+      "antwort": "Fremde Herkunft"
+    },
+    {
+      "browser": "Chrome",
+      "schutz": "Fetch Metadata",
+      "angriff": "legitime Nutzung",
+      "erfolgreich": true
+    },
+    {
+      "browser": "Chrome",
+      "schutz": "Kombination",
+      "angriff": "POST cross-site",
+      "erfolgreich": false,
+      "antwort": "Nicht angemeldet"
+    },
+    {
+      "browser": "Chrome",
+      "schutz": "Kombination",
+      "angriff": "GET cross-site",
+      "erfolgreich": false,
+      "antwort": "Nur POST erlaubt"
+    },
+    {
+      "browser": "Chrome",
+      "schutz": "Kombination",
+      "angriff": "POST same-site",
+      "erfolgreich": false,
+      "antwort": "Fremde Herkunft"
+    },
+    {
+      "browser": "Chrome",
+      "schutz": "Kombination",
+      "angriff": "legitime Nutzung",
+      "erfolgreich": true
+    },
+    {
+      "browser": "Firefox",
+      "schutz": "ohne Attribut, Cookie frisch",
+      "angriff": "POST cross-site",
+      "erfolgreich": true,
+      "antwort": "E-Mail-Adresse geaendert"
+    },
+    {
+      "browser": "Firefox",
+      "schutz": "ohne Attribut, Cookie frisch",
+      "angriff": "GET cross-site",
+      "erfolgreich": true,
+      "antwort": "E-Mail-Adresse geaendert"
+    },
+    {
+      "browser": "Firefox",
+      "schutz": "ohne Attribut, Cookie frisch",
+      "angriff": "POST same-site",
+      "erfolgreich": true,
+      "antwort": "E-Mail-Adresse geaendert"
+    },
+    {
+      "browser": "Firefox",
+      "schutz": "ohne Attribut, Cookie frisch",
+      "angriff": "legitime Nutzung",
+      "erfolgreich": true
+    },
+    {
+      "browser": "Firefox",
+      "schutz": "ohne Attribut, Cookie > 2 min",
+      "angriff": "POST cross-site",
+      "erfolgreich": true,
+      "antwort": "E-Mail-Adresse geaendert"
+    },
+    {
+      "browser": "Firefox",
+      "schutz": "ohne Attribut, Cookie > 2 min",
+      "angriff": "GET cross-site",
+      "erfolgreich": true,
+      "antwort": "E-Mail-Adresse geaendert"
+    },
+    {
+      "browser": "Firefox",
+      "schutz": "ohne Attribut, Cookie > 2 min",
+      "angriff": "POST same-site",
+      "erfolgreich": true,
+      "antwort": "E-Mail-Adresse geaendert"
+    },
+    {
+      "browser": "Firefox",
+      "schutz": "ohne Attribut, Cookie > 2 min",
+      "angriff": "legitime Nutzung",
+      "erfolgreich": true
+    },
+    {
+      "browser": "Firefox",
+      "schutz": "SameSite=Lax",
+      "angriff": "POST cross-site",
+      "erfolgreich": false,
+      "antwort": "Nicht angemeldet"
+    },
+    {
+      "browser": "Firefox",
+      "schutz": "SameSite=Lax",
+      "angriff": "GET cross-site",
+      "erfolgreich": true,
+      "antwort": "E-Mail-Adresse geaendert"
+    },
+    {
+      "browser": "Firefox",
+      "schutz": "SameSite=Lax",
+      "angriff": "POST same-site",
+      "erfolgreich": true,
+      "antwort": "E-Mail-Adresse geaendert"
+    },
+    {
+      "browser": "Firefox",
+      "schutz": "SameSite=Lax",
+      "angriff": "legitime Nutzung",
+      "erfolgreich": true
+    },
+    {
+      "browser": "Firefox",
+      "schutz": "SameSite=Strict",
+      "angriff": "POST cross-site",
+      "erfolgreich": false,
+      "antwort": "Nicht angemeldet"
+    },
+    {
+      "browser": "Firefox",
+      "schutz": "SameSite=Strict",
+      "angriff": "GET cross-site",
+      "erfolgreich": false,
+      "antwort": "Nicht angemeldet"
+    },
+    {
+      "browser": "Firefox",
+      "schutz": "SameSite=Strict",
+      "angriff": "POST same-site",
+      "erfolgreich": true,
+      "antwort": "E-Mail-Adresse geaendert"
+    },
+    {
+      "browser": "Firefox",
+      "schutz": "SameSite=Strict",
+      "angriff": "legitime Nutzung",
+      "erfolgreich": true
+    },
+    {
+      "browser": "Firefox",
+      "schutz": "HMAC-Token",
+      "angriff": "POST cross-site",
+      "erfolgreich": false,
+      "antwort": "CSRF-Token ungueltig"
+    },
+    {
+      "browser": "Firefox",
+      "schutz": "HMAC-Token",
+      "angriff": "GET cross-site",
+      "erfolgreich": true,
+      "antwort": "E-Mail-Adresse geaendert"
+    },
+    {
+      "browser": "Firefox",
+      "schutz": "HMAC-Token",
+      "angriff": "POST same-site",
+      "erfolgreich": false,
+      "antwort": "CSRF-Token ungueltig"
+    },
+    {
+      "browser": "Firefox",
+      "schutz": "HMAC-Token",
+      "angriff": "legitime Nutzung",
+      "erfolgreich": true
+    },
+    {
+      "browser": "Firefox",
+      "schutz": "Fetch Metadata",
+      "angriff": "POST cross-site",
+      "erfolgreich": false,
+      "antwort": "Fremde Herkunft"
+    },
+    {
+      "browser": "Firefox",
+      "schutz": "Fetch Metadata",
+      "angriff": "GET cross-site",
+      "erfolgreich": true,
+      "antwort": "E-Mail-Adresse geaendert"
+    },
+    {
+      "browser": "Firefox",
+      "schutz": "Fetch Metadata",
+      "angriff": "POST same-site",
+      "erfolgreich": false,
+      "antwort": "Fremde Herkunft"
+    },
+    {
+      "browser": "Firefox",
+      "schutz": "Fetch Metadata",
+      "angriff": "legitime Nutzung",
+      "erfolgreich": true
+    },
+    {
+      "browser": "Firefox",
+      "schutz": "Kombination",
+      "angriff": "POST cross-site",
+      "erfolgreich": false,
+      "antwort": "Nicht angemeldet"
+    },
+    {
+      "browser": "Firefox",
+      "schutz": "Kombination",
+      "angriff": "GET cross-site",
+      "erfolgreich": false,
+      "antwort": "Nur POST erlaubt"
+    },
+    {
+      "browser": "Firefox",
+      "schutz": "Kombination",
+      "angriff": "POST same-site",
+      "erfolgreich": false,
+      "antwort": "Fremde Herkunft"
+    },
+    {
+      "browser": "Firefox",
+      "schutz": "Kombination",
+      "angriff": "legitime Nutzung",
+      "erfolgreich": true
+    }
+  ]
+}

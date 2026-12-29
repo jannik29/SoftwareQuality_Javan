@@ -1,0 +1,56 @@
+\begin{figure}[htb]\centering
+\begin{tikzpicture}[font=\small,>={Stealth[length=6pt]},
+ kopf/.style={draw=black!60,fill=black!4,rounded corners=3pt,
+  minimum width=4.1cm,minimum height=1cm,align=center}]
+\foreach \x/\n/\u in {0/Seite des Angreifers/evil.example,
+ 5.6/Browser des Opfers/speichert die Cookies,
+ 11.2/Server der Bank/bank.example}{
+ \node[kopf] at (\x,0) {\textbf{\n}\\[-1pt]\footnotesize \u};
+ \draw[black!30] (\x,-.5)--(\x,-6.05);}
+\draw[->] (5.6,-1.4)--node[above]{1. Benutzer meldet sich an}(11.2,-1.4);
+\draw[->] (11.2,-2.35)--node[above]{2. Server setzt Cookie}(5.6,-2.35);
+\draw[->] (5.6,-3.3)--node[above]{3. Benutzer öffnet die Seite}(0,-3.3);
+\draw[->] (0,-4.25)--node[above]{4. verstecktes Formular}(5.6,-4.25);
+\draw[->,rot,very thick] (5.6,-5.5)--node[above,align=center,text=black]
+ {\textbf{5. Überweisung + Cookie}\\[-1pt]
+ \footnotesize ohne Zutun des Benutzers}(11.2,-5.5);
+\node[draw=rot,thick,fill=rot!8,rounded corners=3pt,minimum width=4.1cm,
+ minimum height=.7cm] at (11.2,-6.4) {6. Bank führt sie aus};
+\end{tikzpicture}
+\caption{Ablauf eines CSRF-Angriffs. In Schritt~5 legt der Browser das Cookie
+automatisch bei.}\label{fig:ablauf}
+\end{figure}
+
+Der Angriff erfolgt zunächst von einer harmlos wirkenden Seite, womit viele
+nicht rechnen. Nutzen wir das Beispiel aus Abbildung~\ref{fig:ablauf}. Hier ist
+der Ausgangspunkt, dass der Benutzer zuerst auf der Webseite seiner Bank war, um
+dort sein Konto zu überprüfen. Als Nächstes öffnet er einen neuen Tab und
+besucht die Seite \texttt{evil.example}. Den Tab, in dem seine Bank offen war,
+hat er wieder geschlossen, ohne sich abzumelden. Dennoch konnte von der Seite
+\texttt{evil.example} eine Überweisung von seinem Konto getätigt werden.
+
+Das wurde erreicht, indem der Angreifer auf der Seite \texttt{evil.example} ein
+verstecktes Formular und ein Skript mitsendet. Das Skript wird automatisch
+ausgeführt und schickt das Formular als POST-Request mit einer Überweisung an
+die Bank \texttt{bank.example}. Da die Anmeldung durch Cookies realisiert ist
+und der Browser, wie in Abschnitt~\ref{sec:einordnung} beschrieben, die Cookies
+automatisch der Domain des Requests zuordnet, wird auch der Request, der durch
+den Besuch von \texttt{evil.example} ausgelöst wurde, bei \texttt{bank.example}
+mit dem Cookie validiert. Wenn nun das Cookie noch valide ist, geht der Request
+durch. \\
+
+\begin{samepage}
+Für einen erfolgreichen Angriff müssen drei Dinge erfüllt sein:
+\begin{itemize}[nosep,itemsep=3pt,leftmargin=1.4em]
+\item \textbf{Die Anfrage löst eine Aktion aus} ein GET Request würde dem Angreifer
+ nichts nützen, da dieser die Anwort nicht direkt sieht. Er muss also eine Aktion auslösen
+
+\item \textbf{Die Servervalidierung wird nur durch den Cookie erreicht.} Würde die Seite
+ zusätzlich dem Cookie noch eine andere Überprüfung mitsenden, würde der Angriff auffallen,
+ weil der Flag im Request fehlen würde. 
+
+\item \textbf{Die API Request sind bekannt.} Der Angriffer muss den Request,
+ also den Endpoint und den Body des Request kennen, sonst würde die Anfrage fehlschlagen.
+
+\end{itemize}
+\end{samepage}

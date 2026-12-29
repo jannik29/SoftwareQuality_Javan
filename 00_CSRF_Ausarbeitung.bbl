@@ -1,0 +1,289 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.3 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated as
+% required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+\datalist[entry]{none/global//global/global/global}
+  \entry{noauthor_cross-site_nodate}{online}{}{}
+    \field{labeltitlesource}{title}
+    \field{title}{Cross-Site Request Forgery Prevention - {OWASP} Cheat Sheet Series}
+    \verb{url}
+    \verb https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_For
+    \verb gery_Prevention_Cheat_Sheet.html
+    \endverb
+    \verb{file}
+    \verb Cross-Site Request Forgery Prevention - OWASP Cheat Sheet Series:/Use
+    \verb rs/jannikerb/Zotero/storage/SGJPFJE2/Cross-Site_Request_Forgery_Preve
+    \verb ntion_Cheat_Sheet.html:text/html
+    \endverb
+    \field{urlday}{28}
+    \field{urlmonth}{12}
+    \field{urlyear}{2026}
+  \endentry
+
+  \entry{noauthor_cross-site_nodate-1}{online}{}{}
+    \field{labeltitlesource}{title}
+    \field{abstract}{%
+    Bei einem Cross-Site-Request-Forgery-Angriff ({CSRF}) bringt ein Angreifer den Benutzer oder den Browser dazu, von einer bösartigen Website aus eine {HTTP}-Anfrage an die Zielwebsite zu senden. Die Anfrage enthält die Zugangsdaten des Benutzers und veranlasst den Server zu einer schädlichen Aktion, weil er annimmt, der Benutzer habe sie beabsichtigt.%
+    }
+    \field{titleaddon}{{MDN} Web Docs}
+    \field{title}{Cross-Site Request Forgery ({CSRF}) - Security {\textbar} {MDN}}
+    \verb{url}
+    \verb https://developer.mozilla.org/de/docs/Web/Security/Attacks/CSRF
+    \endverb
+    \field{langid}{german}
+    \verb{file}
+    \verb Snapshot:/Users/jannikerb/Zotero/storage/5WYGJC5V/CSRF.html:text/html
+    \endverb
+    \field{urlday}{28}
+    \field{urlmonth}{12}
+    \field{urlyear}{2026}
+  \endentry
+
+  \entry{mitre_cwe25}{online}{}{}
+    \name{author}{1}{}{%
+      {{hash=M}{%
+         family={{MITRE}},
+         familyi={M\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{M1}
+    \strng{fullhash}{M1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{title}{2025 {CWE} Top 25 Most Dangerous Software Weaknesses}
+    \verb{url}
+    \verb https://cwe.mitre.org/top25/archive/2025/2025_cwe_top25.html
+    \endverb
+    \field{urlday}{29}
+    \field{urlmonth}{12}
+    \field{urlyear}{2026}
+  \endentry
+
+  \entry{mitre_cwe26}{online}{}{}
+    \name{author}{1}{}{%
+      {{hash=M}{%
+         family={{MITRE}},
+         familyi={M\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{M1}
+    \strng{fullhash}{M1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{title}{2026 {CWE} Top 25 -- Key Insights}
+    \verb{url}
+    \verb https://cwe.mitre.org/top25/archive/2026/2026_key_insights.html
+    \endverb
+    \field{urlday}{29}
+    \field{urlmonth}{12}
+    \field{urlyear}{2026}
+  \endentry
+
+  \entry{barth_http_2011}{report}{}{}
+    \name{author}{1}{}{%
+      {{hash=BA}{%
+         family={Barth},
+         familyi={B\bibinitperiod},
+         given={A.},
+         giveni={A\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{BA1}
+    \strng{fullhash}{BA1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{abstract}{%
+    This document defines the {HTTP} Cookie and Set-Cookie header fields. These header fields can be used by {HTTP} servers to store state (called cookies) at {HTTP} user agents, letting the servers maintain a stateful session over the mostly stateless {HTTP} protocol. Although cookies have many historical infelicities that degrade their security and privacy, the Cookie and Set-Cookie header fields are widely used on the Internet. This document obsoletes {RFC} 2965. [{STANDARDS}-{TRACK}]%
+    }
+    \verb{doi}
+    \verb 10.17487/RFC6265
+    \endverb
+    \field{note}{Num Pages: 37}
+    \field{number}{{RFC} 6265}
+    \field{title}{{HTTP} State Management Mechanism}
+    \verb{url}
+    \verb https://datatracker.ietf.org/doc/rfc6265
+    \endverb
+    \list{institution}{1}{%
+      {Internet Engineering Task Force}%
+    }
+    \field{type}{Request for Comments}
+    \field{month}{04}
+    \field{year}{2011}
+    \field{urlday}{28}
+    \field{urlmonth}{12}
+    \field{urlyear}{2026}
+  \endentry
+
+  \entry{noauthor_learning_nodate}{online}{}{}
+    \field{labeltitlesource}{title}
+    \field{abstract}{%
+    Probably the most modern and sophisticated insecure web application for security trainings, awareness demos and {CTFs}.%
+    }
+    \field{titleaddon}{{OWASP} Juice Shop}
+    \field{title}{Learning}
+    \verb{url}
+    \verb https://juice-shop.github.io/tab_learning.html
+    \endverb
+    \field{langid}{american}
+    \verb{file}
+    \verb Snapshot:/Users/jannikerb/Zotero/storage/V9S9J5U4/tab_learning.html:t
+    \verb ext/html
+    \endverb
+    \field{urlday}{29}
+    \field{urlmonth}{12}
+    \field{urlyear}{2026}
+  \endentry
+
+  \entry{noauthor_samesite_nodate}{online}{}{}
+    \field{labeltitlesource}{title}
+    \field{title}{{SameSite} Updates}
+    \verb{url}
+    \verb https://www.chromium.org/updates/same-site/
+    \endverb
+    \verb{file}
+    \verb SameSite Updates:/Users/jannikerb/Zotero/storage/CYLP3975/same-site.h
+    \verb tml:text/html
+    \endverb
+    \field{urlday}{29}
+    \field{urlmonth}{12}
+    \field{urlyear}{2026}
+  \endentry
+
+  \entry{noauthor_changes_nodate}{online}{}{}
+    \field{labeltitlesource}{title}
+    \field{abstract}{%
+    Browsers are changing the default value of the {SameSite} attribute for cookies from None to Lax. This will greatly improve security for users. However, some web sites may depend (even ...%
+    }
+    \field{titleaddon}{Mozilla Hacks – the Web developer blog}
+    \field{title}{Changes to {SameSite} Cookie Behavior – A Call to Action for Web Developers – Mozilla Hacks - the Web developer blog}
+    \verb{url}
+    \verb https://hacks.mozilla.org/2020/08/changes-to-samesite-cookie-behavior
+    \endverb
+    \field{langid}{american}
+    \verb{file}
+    \verb Snapshot:/Users/jannikerb/Zotero/storage/FFCTJVG8/changes-to-samesite
+    \verb -cookie-behavior.html:text/html
+    \endverb
+    \field{urlday}{29}
+    \field{urlmonth}{12}
+    \field{urlyear}{2026}
+  \endentry
+
+  \entry{juice_source}{online}{}{}
+    \name{author}{1}{}{%
+      {{hash=O}{%
+         family={{OWASP Juice Shop}},
+         familyi={O\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{O1}
+    \strng{fullhash}{O1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{title}{{OWASP} Juice Shop, Quellcode: routes/updateUserProfile.ts}
+    \verb{url}
+    \verb https://github.com/juice-shop/juice-shop/blob/master/routes/updateUse
+    \verb rProfile.ts
+    \endverb
+    \field{urlday}{29}
+    \field{urlmonth}{12}
+    \field{urlyear}{2026}
+  \endentry
+
+  \entry{django_csrf}{online}{}{}
+    \name{author}{1}{}{%
+      {{hash=D}{%
+         family={{Django Software Foundation}},
+         familyi={D\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{D1}
+    \strng{fullhash}{D1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{title}{Cross Site Request Forgery protection}
+    \verb{url}
+    \verb https://docs.djangoproject.com/en/5.2/ref/csrf/
+    \endverb
+    \field{urlday}{29}
+    \field{urlmonth}{12}
+    \field{urlyear}{2026}
+  \endentry
+
+  \entry{cve_papercut}{online}{}{}
+    \name{author}{1}{}{%
+      {{hash=N}{%
+         family={{National Vulnerability Database}},
+         familyi={N\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{N1}
+    \strng{fullhash}{N1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{title}{{CVE-2023-2533}: {PaperCut} {NG/MF}}
+    \verb{url}
+    \verb https://nvd.nist.gov/vuln/detail/CVE-2023-2533
+    \endverb
+    \field{urlday}{29}
+    \field{urlmonth}{12}
+    \field{urlyear}{2026}
+  \endentry
+
+  \entry{cisa_kev}{online}{}{}
+    \name{author}{1}{}{%
+      {{hash=C}{%
+         family={{CISA}},
+         familyi={C\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{C1}
+    \strng{fullhash}{C1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{title}{Known Exploited Vulnerabilities Catalog}
+    \verb{url}
+    \verb https://www.cisa.gov/known-exploited-vulnerabilities-catalog
+    \endverb
+    \field{urlday}{29}
+    \field{urlmonth}{12}
+    \field{urlyear}{2026}
+  \endentry
+
+  \entry{facebook_csrf_2019}{online}{}{}
+    \name{author}{1}{}{%
+      {{hash=S}{%
+         family={{SecurityWeek}},
+         familyi={S\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{S1}
+    \strng{fullhash}{S1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{title}{{CSRF} Vulnerability in Facebook Earns Researcher \$25,000}
+    \verb{url}
+    \verb https://www.securityweek.com/csrf-vulnerability-facebook-earns-resear
+    \verb cher-25000
+    \endverb
+    \field{urlday}{29}
+    \field{urlmonth}{12}
+    \field{urlyear}{2026}
+  \endentry
+\enddatalist
+\endinput

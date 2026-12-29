@@ -1,0 +1,40 @@
+\documentclass[11pt,a4paper]{article}
+
+\input{_imports}
+\input{_quellen}
+
+\begin{document}
+\thispagestyle{erste}
+\begin{center}
+{\Large\bfseries \titel\par}\vspace{4pt}
+% {\bfseries \untertitel\par}\vspace{8pt}
+{\large \autor\par}\vspace{4pt}{\datum\par}
+\end{center}
+
+
+
+\section{Einordnung und Problemstellung}\label{sec:einordnung}
+\input{10_Einordnung_Problemstellung}
+
+\section{Funktionsweise}\label{sec:funktionsweise}
+\input{20_funktionsweise}
+
+\section{Praxisbeispiel}\label{sec:beispiel}
+\input{30_praxisbeispiel}
+
+\section{Gegenmaßnahmen}\label{sec:massnahmen}
+\input{40_gegenmassnahmen}
+
+\section{Aktuelle Vorfälle}
+\input{50_aktuelle_vorfaelle}
+
+\section{Fazit}
+\input{60_fazit}
+
+\section*{Abkürzungsverzeichnis}
+\input{05_abkuerzungen}
+
+{\small\sloppy
+\printbibliography[title={Quellenverzeichnis}]}
+
+\end{document}

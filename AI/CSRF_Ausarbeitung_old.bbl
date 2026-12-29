@@ -1,0 +1,525 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.3 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated as
+% required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+\datalist[entry]{none/global//global/global/global}
+  \entry{owasp_csrf_cs}{online}{}{}
+    \name{author}{1}{}{%
+      {{hash=O}{%
+         family={{OWASP Foundation}},
+         familyi={O\bibinitperiod},
+      }}%
+    }
+    \list{organization}{1}{%
+      {OWASP Cheat Sheet Series}%
+    }
+    \strng{namehash}{O1}
+    \strng{fullhash}{O1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{title}{Cross-Site Request Forgery Prevention Cheat Sheet}
+    \verb{url}
+    \verb https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_For
+    \verb gery_Prevention_Cheat_Sheet.html
+    \endverb
+    \field{urlday}{22}
+    \field{urlmonth}{12}
+    \field{urlyear}{2026}
+  \endentry
+
+  \entry{barth2008}{inproceedings}{}{}
+    \name{author}{3}{}{%
+      {{hash=BA}{%
+         family={Barth},
+         familyi={B\bibinitperiod},
+         given={Adam},
+         giveni={A\bibinitperiod},
+      }}%
+      {{hash=JC}{%
+         family={Jackson},
+         familyi={J\bibinitperiod},
+         given={Collin},
+         giveni={C\bibinitperiod},
+      }}%
+      {{hash=MJC}{%
+         family={Mitchell},
+         familyi={M\bibinitperiod},
+         given={John\bibnamedelima C.},
+         giveni={J\bibinitperiod\bibinitdelim C\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{BAJCMJC1}
+    \strng{fullhash}{BAJCMJC1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{booktitle}{Proceedings of the 15th ACM Conference on Computer and Communications Security (CCS '08)}
+    \verb{doi}
+    \verb 10.1145/1455770.1455782
+    \endverb
+    \field{pages}{75\bibrangedash 88}
+    \field{title}{Robust Defenses for Cross-Site Request Forgery}
+    \field{year}{2008}
+  \endentry
+
+  \entry{cwe352}{online}{}{}
+    \name{author}{1}{}{%
+      {{hash=M}{%
+         family={{MITRE}},
+         familyi={M\bibinitperiod},
+      }}%
+    }
+    \list{organization}{1}{%
+      {Common Weakness Enumeration}%
+    }
+    \strng{namehash}{M1}
+    \strng{fullhash}{M1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{title}{{CWE-352}: Cross-Site Request Forgery (CSRF)}
+    \verb{url}
+    \verb https://cwe.mitre.org/data/definitions/352.html
+    \endverb
+    \field{urlday}{22}
+    \field{urlmonth}{12}
+    \field{urlyear}{2026}
+  \endentry
+
+  \entry{owasp_a01}{online}{}{}
+    \name{author}{1}{}{%
+      {{hash=O}{%
+         family={{OWASP Foundation}},
+         familyi={O\bibinitperiod},
+      }}%
+    }
+    \list{organization}{1}{%
+      {OWASP Top 10:2025 (Release Candidate)}%
+    }
+    \strng{namehash}{O1}
+    \strng{fullhash}{O1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{title}{A01:2025 -- Broken Access Control}
+    \verb{url}
+    \verb https://owasp.org/Top10/2025/A01_2025-Broken_Access_Control/
+    \endverb
+    \field{urlday}{22}
+    \field{urlmonth}{12}
+    \field{urlyear}{2026}
+  \endentry
+
+  \entry{owasp_proactive}{online}{}{}
+    \name{author}{1}{}{%
+      {{hash=O}{%
+         family={{OWASP Foundation}},
+         familyi={O\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{O1}
+    \strng{fullhash}{O1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{title}{{OWASP} Top 10 Proactive Controls}
+    \verb{url}
+    \verb https://top10proactive.owasp.org/the-top-10/
+    \endverb
+    \field{year}{2024}
+    \field{urlday}{22}
+    \field{urlmonth}{12}
+    \field{urlyear}{2026}
+  \endentry
+
+  \entry{cwe_top25_2025}{online}{}{}
+    \name{author}{1}{}{%
+      {{hash=M}{%
+         family={{MITRE}},
+         familyi={M\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{M1}
+    \strng{fullhash}{M1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{title}{2025 {CWE} Top 25 Most Dangerous Software Weaknesses}
+    \verb{url}
+    \verb https://cwe.mitre.org/top25/archive/2025/2025_cwe_top25.html
+    \endverb
+    \field{year}{2025}
+    \field{urlday}{22}
+    \field{urlmonth}{12}
+    \field{urlyear}{2026}
+  \endentry
+
+  \entry{cwe_top25_2026}{online}{}{}
+    \name{author}{1}{}{%
+      {{hash=M}{%
+         family={{MITRE}},
+         familyi={M\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{M1}
+    \strng{fullhash}{M1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{title}{2026 {CWE} Top 25 Most Dangerous Software Weaknesses -- Key Insights}
+    \verb{url}
+    \verb https://cwe.mitre.org/top25/archive/2026/2026_key_insights.html
+    \endverb
+    \field{year}{2026}
+    \field{urlday}{22}
+    \field{urlmonth}{12}
+    \field{urlyear}{2026}
+  \endentry
+
+  \entry{acunetix_fb}{online}{}{}
+    \name{author}{1}{}{%
+      {{hash=NTA}{%
+         family={Nidecki},
+         familyi={N\bibinitperiod},
+         given={Tomasz\bibnamedelima Andrzej},
+         giveni={T\bibinitperiod\bibinitdelim A\bibinitperiod},
+      }}%
+    }
+    \list{organization}{1}{%
+      {Acunetix / Invicti}%
+    }
+    \strng{namehash}{NTA1}
+    \strng{fullhash}{NTA1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{title}{Critical {CSRF} Vulnerability on Facebook}
+    \verb{url}
+    \verb https://www.acunetix.com/blog/web-security-zone/critical-csrf-vulnera
+    \verb bility-facebook/
+    \endverb
+    \field{year}{2019}
+    \field{urlday}{22}
+    \field{urlmonth}{12}
+    \field{urlyear}{2026}
+  \endentry
+
+  \entry{khodayari2021}{inproceedings}{}{}
+    \name{author}{2}{}{%
+      {{hash=KS}{%
+         family={Khodayari},
+         familyi={K\bibinitperiod},
+         given={Soheil},
+         giveni={S\bibinitperiod},
+      }}%
+      {{hash=PG}{%
+         family={Pellegrino},
+         familyi={P\bibinitperiod},
+         given={Giancarlo},
+         giveni={G\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{KSPG1}
+    \strng{fullhash}{KSPG1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{booktitle}{30th USENIX Security Symposium (USENIX Security '21)}
+    \field{pages}{2525\bibrangedash 2542}
+    \field{title}{{JAW}: Studying Client-side {CSRF} with Hybrid Property Graphs and Declarative Traversals}
+    \field{year}{2021}
+  \endentry
+
+  \entry{juiceshop}{online}{}{}
+    \name{author}{2}{}{%
+      {{hash=KB}{%
+         family={Kimminich},
+         familyi={K\bibinitperiod},
+         given={Bj{\"o}rn},
+         giveni={B\bibinitperiod},
+      }}%
+      {{hash=O}{%
+         family={{OWASP Juice Shop contributors}},
+         familyi={O\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{KBO1}
+    \strng{fullhash}{KBO1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{title}{Pwning OWASP Juice Shop -- Broken Access Control: Cross-Site Request Forgery}
+    \verb{url}
+    \verb https://pwning.owasp-juice.shop/companion-guide/latest/part2/broken-a
+    \verb ccess-control.html
+    \endverb
+    \field{urlday}{22}
+    \field{urlmonth}{12}
+    \field{urlyear}{2026}
+  \endentry
+
+  \entry{portswigger_samesite}{online}{}{}
+    \name{author}{1}{}{%
+      {{hash=P}{%
+         family={{PortSwigger}},
+         familyi={P\bibinitperiod},
+      }}%
+    }
+    \list{organization}{1}{%
+      {Web Security Academy}%
+    }
+    \strng{namehash}{P1}
+    \strng{fullhash}{P1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{title}{Bypassing {SameSite} cookie restrictions}
+    \verb{url}
+    \verb https://portswigger.net/web-security/csrf/bypassing-samesite-restrict
+    \verb ions
+    \endverb
+    \field{urlday}{22}
+    \field{urlmonth}{12}
+    \field{urlyear}{2026}
+  \endentry
+
+  \entry{rfc9110}{online}{}{}
+    \name{author}{3}{}{%
+      {{hash=FRT}{%
+         family={Fielding},
+         familyi={F\bibinitperiod},
+         given={Roy\bibnamedelima T.},
+         giveni={R\bibinitperiod\bibinitdelim T\bibinitperiod},
+      }}%
+      {{hash=NM}{%
+         family={Nottingham},
+         familyi={N\bibinitperiod},
+         given={Mark},
+         giveni={M\bibinitperiod},
+      }}%
+      {{hash=RJ}{%
+         family={Reschke},
+         familyi={R\bibinitperiod},
+         given={Julian},
+         giveni={J\bibinitperiod},
+      }}%
+    }
+    \list{organization}{1}{%
+      {RFC 9110, IETF}%
+    }
+    \strng{namehash}{FRTNMRJ1}
+    \strng{fullhash}{FRTNMRJ1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \verb{doi}
+    \verb 10.17487/RFC9110
+    \endverb
+    \field{title}{{HTTP} Semantics}
+    \verb{url}
+    \verb https://www.rfc-editor.org/rfc/rfc9110.html
+    \endverb
+    \field{year}{2022}
+    \field{urlday}{22}
+    \field{urlmonth}{12}
+    \field{urlyear}{2026}
+  \endentry
+
+  \entry{khodayari2022}{inproceedings}{}{}
+    \name{author}{2}{}{%
+      {{hash=KS}{%
+         family={Khodayari},
+         familyi={K\bibinitperiod},
+         given={Soheil},
+         giveni={S\bibinitperiod},
+      }}%
+      {{hash=PG}{%
+         family={Pellegrino},
+         familyi={P\bibinitperiod},
+         given={Giancarlo},
+         giveni={G\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{KSPG1}
+    \strng{fullhash}{KSPG1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{booktitle}{43rd IEEE Symposium on Security and Privacy (S\&P '22)}
+    \verb{doi}
+    \verb 10.1109/SP46214.2022.9833637
+    \endverb
+    \field{pages}{1590\bibrangedash 1607}
+    \field{title}{The State of the {SameSite}: Studying the Usage, Effectiveness, and Adequacy of {SameSite} Cookies}
+    \field{year}{2022}
+  \endentry
+
+  \entry{django_csrf}{online}{}{}
+    \name{author}{1}{}{%
+      {{hash=D}{%
+         family={{Django Software Foundation}},
+         familyi={D\bibinitperiod},
+      }}%
+    }
+    \list{organization}{1}{%
+      {Django 5.2 Documentation}%
+    }
+    \strng{namehash}{D1}
+    \strng{fullhash}{D1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{title}{Cross Site Request Forgery protection}
+    \verb{url}
+    \verb https://docs.djangoproject.com/en/5.2/ref/csrf/
+    \endverb
+    \field{urlday}{22}
+    \field{urlmonth}{12}
+    \field{urlyear}{2026}
+  \endentry
+
+  \entry{spring_csrf}{online}{}{}
+    \name{author}{1}{}{%
+      {{hash=V}{%
+         family={{VMware / Spring}},
+         familyi={V\bibinitperiod},
+      }}%
+    }
+    \list{organization}{1}{%
+      {Spring Security Reference}%
+    }
+    \strng{namehash}{V1}
+    \strng{fullhash}{V1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{title}{Cross Site Request Forgery (CSRF)}
+    \verb{url}
+    \verb https://docs.spring.io/spring-security/reference/servlet/exploits/csr
+    \verb f.html
+    \endverb
+    \field{urlday}{22}
+    \field{urlmonth}{12}
+    \field{urlyear}{2026}
+  \endentry
+
+  \entry{go_crossorigin}{online}{}{}
+    \name{author}{1}{}{%
+      {{hash=T}{%
+         family={{The Go Authors}},
+         familyi={T\bibinitperiod},
+      }}%
+    }
+    \list{organization}{1}{%
+      {Go 1.25 Standard Library Documentation}%
+    }
+    \strng{namehash}{T1}
+    \strng{fullhash}{T1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{title}{Package net/http: {CrossOriginProtection}}
+    \verb{url}
+    \verb https://pkg.go.dev/net/http#CrossOriginProtection
+    \endverb
+    \field{urlday}{22}
+    \field{urlmonth}{12}
+    \field{urlyear}{2026}
+  \endentry
+
+  \entry{fetchmetadata}{online}{}{}
+    \name{author}{2}{}{%
+      {{hash=KL}{%
+         family={Kotowicz},
+         familyi={K\bibinitperiod},
+         given={Lukas},
+         giveni={L\bibinitperiod},
+      }}%
+      {{hash=WM}{%
+         family={West},
+         familyi={W\bibinitperiod},
+         given={Mike},
+         giveni={M\bibinitperiod},
+      }}%
+    }
+    \list{organization}{1}{%
+      {web.dev, Google}%
+    }
+    \strng{namehash}{KLWM1}
+    \strng{fullhash}{KLWM1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{title}{Protect your resources from web attacks with Fetch Metadata}
+    \verb{url}
+    \verb https://web.dev/articles/fetch-metadata
+    \endverb
+    \field{urlday}{22}
+    \field{urlmonth}{12}
+    \field{urlyear}{2026}
+  \endentry
+
+  \entry{valsorda_csrf}{online}{}{}
+    \name{author}{1}{}{%
+      {{hash=VF}{%
+         family={Valsorda},
+         familyi={V\bibinitperiod},
+         given={Filippo},
+         giveni={F\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{VF1}
+    \strng{fullhash}{VF1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{title}{Cross-Site Request Forgery}
+    \verb{url}
+    \verb https://words.filippo.io/csrf/
+    \endverb
+    \field{year}{2025}
+    \field{urlday}{22}
+    \field{urlmonth}{12}
+    \field{urlyear}{2026}
+  \endentry
+
+  \entry{kev_papercut}{online}{}{}
+    \name{author}{1}{}{%
+      {{hash=C}{%
+         family={{Cybersecurity and Infrastructure Security Agency (CISA)}},
+         familyi={C\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{C1}
+    \strng{fullhash}{C1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{title}{{CVE-2023-2533} PaperCut NG/MF Cross-Site Request Forgery Vulnerability (Known Exploited Vulnerabilities Catalog)}
+    \verb{url}
+    \verb https://www.cisa.gov/known-exploited-vulnerabilities-catalog
+    \endverb
+    \field{year}{2025}
+    \field{urlday}{22}
+    \field{urlmonth}{12}
+    \field{urlyear}{2026}
+  \endentry
+
+  \entry{ghsa_ray}{online}{}{}
+    \name{author}{1}{}{%
+      {{hash=G}{%
+         family={{GitHub Security Advisory}},
+         familyi={G\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{G1}
+    \strng{fullhash}{G1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{title}{{GHSA-q279-jhrf-cc6v} / {CVE-2025-62593}: Ray vulnerable to Critical RCE via Safari \& Firefox through DNS Rebinding}
+    \verb{url}
+    \verb https://github.com/advisories/GHSA-q279-jhrf-cc6v
+    \endverb
+    \field{year}{2025}
+    \field{urlday}{22}
+    \field{urlmonth}{12}
+    \field{urlyear}{2026}
+  \endentry
+\enddatalist
+\endinput

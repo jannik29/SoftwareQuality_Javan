@@ -1,0 +1,89 @@
+% Schlussabsatz in eigenen Worten; Einleitung und Code-Erklaerung noch AI-Entwurf.
+
+% Der OWASP Juice Shop ist ein absichtlich unsicherer Webshop, an dem sich
+% Angriffe gefahrlos üben lassen. Eine seiner Aufgaben besteht darin, den Namen
+% eines angemeldeten Benutzers von einer fremden Website aus zu
+
+
+Um den Fehler in der Praxis zu simulieren, wird das Projekt Juice Shop von OWASP
+verwendet, das für das Üben verschiedener Schwachstellen entwickelt
+wurde~\cite{noauthor_learning_nodate}. Die Aufgabe verlangt, den Benutzernamen
+auf der Profilseite per \ac{CSRF} zu ändern.
+
+Beim Juice Shop wird kein \texttt{SameSite}-Attribut gesetzt. Seit ungefähr 2020
+behandeln Chrome~\cite{noauthor_samesite_nodate},
+Firefox~\cite{noauthor_changes_nodate} und weitere gängige Browser ein Cookie
+ohne gesetztes Attribut aber so, als wäre \texttt{SameSite=Lax} gesetzt. Daher
+muss für das Beispiel die Sicherheit im Browser ausgeschaltet werden.
+
+\begin{samepage}
+Am Beispiel von Firefox muss folgende Vorbereitung getroffen werden:
+\begin{itemize}[nosep,itemsep=3pt,leftmargin=1.4em]
+\item \textbf{1.} Besuche \texttt{about:config}
+
+\item \textbf{2.} Setze \texttt{network.cookie.sameSite.laxByDefault = false}
+
+\item \textbf{3.} Setze \texttt{network.cookie.cookieBehavior = 0}
+
+\item \textbf{4.} Firefox neu starten und bei Juice Shop erneut anmelden.
+
+\end{itemize}
+\end{samepage} 
+
+Für die Attacke muss der Request bekannt sein. Dafür ändert man einmal den
+Benutzernamen und vermerkt Adresse und Body. Für die Änderung wird ein
+\texttt{POST}-Request an die URL \texttt{http://localhost:3000/profile} gesendet.
+
+Der Body des Requests enthält das Feld \texttt{username}:
+
+\medskip
+\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}[belowskip=2pt]
+username=SuperUser
+\end{lstlisting}
+\captionof{listing}{Request-Body beim Ändern des Benutzernamens}
+\label{lst:body}
+\end{minipage}
+
+\medskip
+Im Quellcode ist zu sehen, dass der Server den Benutzer dabei
+nur über das Cookie \code{token} erkennt und den Namen danach sofort
+übernimmt~\cite{juice_source}. Damit sind alle drei Bedingungen aus
+Kapitel~\ref{sec:funktionsweise} erfüllt.
+
+Für die Attacke auf den Juice Shop wird die Seite
+\texttt{https://htmledit.squarefree.com/} genutzt, die HTML live im Browser
+rendert. Dort wird der folgende Angriffscode eingefügt
+(siehe Listing~\ref{lst:angriff}).
+
+\medskip
+\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}[belowskip=2pt]
+<h1>Herzlichen Glueckwunsch, Sie haben gewonnen!</h1>
+
+<form id="angriff" action="http://localhost:3000/profile" method="POST">
+  <input type="hidden" name="username" value="CSRF_Pwned">
+</form>
+
+<script>document.getElementById("angriff").submit();</script>
+\end{lstlisting}
+\captionof{listing}{Angreifer-Seite: verstecktes Formular, das sich beim Laden selbst absendet}
+\label{lst:angriff}
+\end{minipage}
+
+\medskip
+Öffnet ein angemeldetes Opfer diese Seite, sieht es nur die
+Gewinnspiel-Überschrift. Im Hintergrund schickt das Skript das versteckte
+Formular aber sofort an den Juice Shop. Der Browser legt das Session-Cookie
+automatisch bei, und der Benutzername ändert sich zu \code{CSRF\_Pwned}, ohne
+dass das Opfer etwas anklickt. Bei einem Benutzernamen ist der Schaden gering.
+Nach demselben Muster ließe sich aber jede Aktion auslösen, die nur über das
+Cookie abgesichert ist.
+
+Dass der Angriff mit Standardeinstellungen eines aktuellen Browsers scheitert
+und erst nach dem Abschalten der Sicherheit gelingt, heißt nicht, dass der Server
+sicher ist. Darauf kann man sich nicht verlassen: Der Browser des Opfers ist
+vielleicht veraltet, oder es ist ein anderer Browser, etwa auf einem
+Embedded-Gerät. So schützt der Browser höchstens das Opfer, die Lücke im Server
+bleibt bestehen. Deshalb muss der Schutz im Server liegen, wie
+Kapitel~\ref{sec:massnahmen} zeigt.

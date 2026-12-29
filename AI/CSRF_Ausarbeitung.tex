@@ -1,0 +1,188 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[ngerman]{babel}
+\usepackage{lmodern,microtype}
+\usepackage[a4paper,left=2.5cm,right=2.5cm,top=2.5cm,bottom=2.4cm]{geometry}
+\usepackage[autostyle,german=quotes]{csquotes}
+\usepackage{booktabs,array,xcolor,listings,fancyhdr,titlesec,caption,enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Schutz vor Cross-Site Request Forgery (CSRF)},pdfauthor={Jannik Erb},pdflang=de}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt}
+\titleformat*{\section}{\large\bfseries}
+\titleformat*{\subsection}{\normalsize\bfseries}
+\titlespacing*{\section}{0pt}{14pt plus 2pt}{5pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 2pt}{3pt}
+\captionsetup{font=small,format=hang}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}\cfoot{\thepage}
+\fancypagestyle{erste}{\fancyhf{}\lhead{\small Software Quality Engineering -- Secure Coding Workshop}\rhead{\small Portfolioprüfung}\cfoot{\thepage}}
+\lstset{basicstyle=\ttfamily\footnotesize,backgroundcolor=\color{black!4},frame=single,rulecolor=\color{black!25},
+ columns=fullflexible,keepspaces=true,showstringspaces=false,aboveskip=6pt,belowskip=6pt,literate={…}{{\ldots}}1}
+\definecolor{rot}{RGB}{176,36,36}\definecolor{gruen}{RGB}{32,120,60}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\ja}{\textcolor{gruen}{geschützt}}
+\newcommand{\nein}{\textcolor{rot}{offen}}
+\addto\captionsngerman{\renewcommand{\refname}{Quellenverzeichnis}}
+\begin{document}
+\thispagestyle{erste}
+\begin{center}
+{\Large\bfseries Schutz vor Cross-Site Request Forgery (CSRF)\par}\vspace{4pt}
+{\bfseries Funktionsweise, Angriff auf den OWASP Juice Shop und Gegenmaßnahmen\par}\vspace{8pt}
+{\large Jannik Erb\par}\vspace{4pt}{28.~Dezember 2026\par}
+\end{center}
+
+\section{Einordnung und Problemstellung}
+
+Wer sich bei einer Webanwendung anmeldet, möchte nicht bei jedem Klick erneut sein Passwort eingeben. Die Anwendung merkt sich die Anmeldung deshalb meist über ein Sitzungs-Cookie, das der Browser bei jeder weiteren Anfrage mitschickt. Genau das nutzt Cross-Site Request Forgery (CSRF) aus, auf Deutsch etwa \enquote{Fälschung einer Anfrage von einer fremden Website}. Eine bösartige Website bringt den Browser dazu, eine Anfrage an die Anwendung zu senden, und der Browser legt das Cookie von sich aus bei. Für den Server sieht es so aus, als hätte der angemeldete Benutzer die Anfrage selbst abgeschickt~\cite{owasp}.
+
+Das eigentliche Problem ist eine Verwechslung. Das Cookie beweist nur, dass die Anfrage aus dem Browser des Benutzers kommt. Es beweist nicht, dass der Benutzer die Aktion auch gewollt hat. Prüft der Server allein das Cookie, kann er eine echte Anfrage nicht von einer untergeschobenen unterscheiden.
+
+Von Cross-Site Scripting (XSS) unterscheidet sich CSRF deutlich, auch wenn die Namen ähnlich klingen. Bei XSS läuft der Code des Angreifers in der echten Seite und kann dort Daten lesen. Bei CSRF bleibt der Angreifer außerhalb: Er löst eine Aktion aus, sieht die Antwort aber nicht. Gefährlich sind deshalb vor allem Anfragen, die etwas verändern, zum Beispiel eine Überweisung, ein Kauf oder eine neue E-Mail-Adresse für das Benutzerkonto.
+
+Wie wichtig das Thema heute ist, lässt sich an der Rangliste der gefährlichsten Software-Schwachstellen von MITRE ablesen. 2025 lag CSRF noch auf Platz~3~\cite{cwe25}, 2026 nur noch auf Platz~44. Das heißt aber nicht, dass die Schwachstelle verschwunden wäre, denn auch 2026 wurden ihr 1.272 gemeldete Sicherheitslücken zugeordnet. MITRE gewichtet seit 2026 stärker, ob eine Schwachstelle nachweislich ausgenutzt wird~\cite{cwe26}. Bei CSRF ist das schwer zu erkennen, weil ein Angriff wie die normale Anfrage eines angemeldeten Benutzers aussieht.
+
+\section{Funktionsweise des Angriffs}
+
+Um den Angriff zu verstehen, muss man wissen, wie der Browser mit Cookies umgeht. Er speichert jedes Cookie zusammen mit der Domain, zu der es gehört. Bei jeder Anfrage schaut er auf das Ziel und legt die passenden Cookies bei. Ursprünglich spielte es dabei keine Rolle, welche Website die Anfrage ausgelöst hat. Die Anwendung muss auch nicht in einem anderen Tab geöffnet sein, eine noch gültige Anmeldung genügt.
+
+Abbildung~\ref{fig:ablauf} zeigt den Ablauf am Beispiel einer Bank. Der Benutzer meldet sich an, und sein Browser speichert das Sitzungs-Cookie (Schritte 1 und~2). Später ruft er eine harmlos wirkende Seite auf, etwa über einen Link in einer E-Mail (Schritt~3). Diese Seite enthält ein unsichtbares Formular, das an die Bank adressiert ist und sich per JavaScript selbst abschickt (Schritt~4). Der Browser sendet die Überweisung ab und legt das Cookie der Bank bei (Schritt~5). Die Bank sieht eine gültige Anmeldung und führt die Überweisung aus (Schritt~6). Der Angreifer hat das Cookie dabei weder gelesen noch verändert.
+
+\begin{figure}[htb]\centering
+\begin{tikzpicture}[font=\small,>={Stealth[length=6pt]},
+ kopf/.style={draw=black!60,fill=black!4,rounded corners=3pt,minimum width=4.1cm,minimum height=1cm,align=center}]
+\foreach \x/\n/\u in {0/Seite des Angreifers/evil.example,5.6/Browser des Opfers/speichert die Cookies,11.2/Server der Bank/bank.example}{
+ \node[kopf] at (\x,0) {\textbf{\n}\\[-1pt]\footnotesize \u};
+ \draw[black!30] (\x,-.5)--(\x,-4.5);}
+\draw[->] (5.6,-1.15)--node[above]{1. Benutzer meldet sich an}(11.2,-1.15);
+\draw[->] (11.2,-1.8)--node[above]{2. Server setzt Cookie}(5.6,-1.8);
+\draw[->] (5.6,-2.45)--node[above]{3. Benutzer öffnet die Seite}(0,-2.45);
+\draw[->] (0,-3.1)--node[above]{4. verstecktes Formular}(5.6,-3.1);
+\draw[->,rot,very thick] (5.6,-4.05)--node[above,align=center,text=black]{\textbf{5. Überweisung + Cookie}\\[-1pt]\footnotesize ohne Zutun des Benutzers}(11.2,-4.05);
+\node[draw=rot,thick,fill=rot!8,rounded corners=3pt,minimum width=4.1cm,minimum height=.65cm] at (11.2,-4.75) {6. Bank führt sie aus};
+\end{tikzpicture}
+\caption{Ablauf eines CSRF-Angriffs. In Schritt~5 legt der Browser das Cookie automatisch bei.}\label{fig:ablauf}
+\end{figure}
+
+\begin{samepage}Damit der Angriff gelingt, müssen drei Bedingungen zusammenkommen~\cite{mdn}:
+\begin{itemize}[nosep,itemsep=3pt,leftmargin=1.4em]
+\item \textbf{Die Anfrage verändert etwas.} Reines Lesen bringt dem Angreifer nichts, weil er die Antwort des Servers nicht sieht.
+\item \textbf{Der Server erkennt den Benutzer nur am Cookie.} Müsste die Seite zusätzlich etwas mitschicken, das der Browser nicht automatisch beilegt, würde die gefälschte Anfrage auffallen.
+\item \textbf{Alle Angaben sind vorhersagbar.} Der Angreifer muss das Formular vorab vollständig ausfüllen können, bei der Bank zum Beispiel mit Empfänger und Betrag.
+\end{itemize}\end{samepage}
+
+Fehlt nur eine dieser Bedingungen, scheitert der Angriff. Genau hier setzen die Gegenmaßnahmen in Kapitel~\ref{sec:schutz} an.
+
+\section{Angriff auf den OWASP Juice Shop}\label{sec:juice}
+
+Der OWASP Juice Shop ist ein absichtlich unsicherer Webshop, an dem sich Angriffe gefahrlos üben lassen. Eine seiner Aufgaben besteht darin, den Namen eines angemeldeten Benutzers von einer fremden Website aus zu ändern~\cite{juice}.
+
+Die Schwachstelle liegt auf der Profilseite. Speichert der Benutzer dort einen neuen Namen, schickt der Browser ihn als POST-Anfrage an die Adresse \code{/profile}. Im Quellcode ist zu sehen, dass der Server den Benutzer dabei nur über das Cookie \code{token} erkennt und den Namen danach sofort übernimmt~\cite{juicesrc}. Damit sind alle drei Bedingungen erfüllt: Die Anfrage verändert Daten, allein das Cookie weist den Benutzer aus, und die einzige nötige Angabe ist der neue Name. Für den Angriff reicht deshalb eine kleine HTML-Seite:
+
+\begin{lstlisting}
+<form action="http://localhost:3000/profile" method="POST">
+  <input type="hidden" name="username" value="Gehackt">
+</form>
+<script>document.forms[0].submit();</script>
+\end{lstlisting}
+
+Die erste Zeile legt fest, dass das Formular an den Juice Shop geht. Die zweite enthält den neuen Namen in einem versteckten Feld, das der Benutzer nicht sieht. Die letzte Zeile schickt das Formular ab, sobald die Seite geladen ist. Öffnet ein angemeldeter Benutzer diese Seite, ändert sich sein Name, ohne dass er etwas anklickt. Bei einem Benutzernamen ist der Schaden gering. Nach demselben Muster ließe sich aber jede andere Aktion auslösen, die nur über das Cookie abgesichert ist.
+
+In aktuellen Browsern scheitert der Angriff trotzdem oft. Chrome etwa schickt ein Cookie bei Formularen von fremden Websites meist nicht mehr mit, wenn die Anwendung dazu nichts festgelegt hat. Die Anleitung des Juice Shop empfiehlt für die Aufgabe deshalb einen älteren Browser~\cite{juice}. Die Lücke im Server besteht aber weiter. Der Benutzer ist nur geschützt, weil sein Browser den Fehler der Anwendung ausgleicht, und darauf sollte sich keine Anwendung verlassen.
+
+\section{Gegenmaßnahmen}\label{sec:schutz}
+
+Alle Gegenmaßnahmen verfolgen dasselbe Ziel: Der Server soll erkennen, ob eine Anfrage wirklich von der eigenen Seite stammt. Tabelle~\ref{tab:schutz} gibt einen Überblick, wogegen die einzelnen Maßnahmen helfen. Keine deckt für sich allein alle Fälle ab, deshalb werden sie kombiniert.
+
+\begin{table}[htb]\centering\small
+\caption{Wirkung der Schutzmaßnahmen, eigene Zusammenstellung nach~\cite{owasp,mdn}. Token und Herkunftsprüfung werden üblicherweise nur bei verändernden Methoden wie POST angewendet, die Herkunftsprüfung lässt hier nur die exakt gleiche Adresse zu.}\label{tab:schutz}
+\setlength{\tabcolsep}{5pt}\begin{tabular}{@{}lccc@{}}\toprule
+\textbf{Schutzmaßnahme} & \textbf{Formular (POST)} & \textbf{Link (GET)} & \textbf{Formular (POST)}\\
+ & \textbf{fremde Website} & \textbf{fremde Website} & \textbf{eigene Subdomain}\\\midrule
+Kein Schutz (\code{SameSite=None}) & \nein & \nein & \nein\\
+\code{SameSite=Lax} & \ja & \nein & \nein\\
+\code{SameSite=Strict} & \ja & \ja & \nein\\
+CSRF-Token & \ja & \nein & \ja\\
+Herkunftsprüfung & \ja & \nein & \ja\\
+\textbf{Token und GET nur zum Lesen} & \ja & \ja & \ja\\\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Zuerst das Framework nutzen}
+
+Viele Web-Frameworks bringen einen fertigen CSRF-Schutz mit. OWASP empfiehlt, zuerst diesen zu verwenden, weil ihn die Entwickler des Frameworks pflegen und sich so weniger Fehler einschleichen~\cite{owasp}. Ein eigener Schutz wirkt zwar schnell geschrieben, hat aber viele Fallstricke: Der Token könnte erratbar sein, in einer Logdatei landen oder bei einem einzelnen Formular vergessen werden. Dem Angreifer genügt eine einzige solche Lücke.
+
+Ein Framework setzt dagegen an zentraler Stelle an. Django zum Beispiel prüft mit seinem CSRF-Schutz alle Anfragen, die nicht nur lesen. Fehlt der Token oder ist er falsch, antwortet der Server mit dem Fehler~403~\cite{django}. Neue Formulare sind dadurch automatisch abgedeckt. Vergisst ein Entwickler das Token-Feld, funktioniert das Formular nicht, und der Fehler fällt schon beim Testen auf statt erst bei einem Angriff.
+
+\subsection{Der CSRF-Token}
+
+Der CSRF-Token ist ein langer Zufallswert, den der Server erzeugt und zur Sitzung des Benutzers speichert. Er schreibt ihn in ein verstecktes Feld jedes Formulars, das er ausliefert:
+
+\begin{lstlisting}
+<form action="/profile" method="POST">
+  <input type="hidden" name="csrf_token" value="k7Qz9...">
+  <input type="text" name="username">
+</form>
+\end{lstlisting}
+
+Beim Absenden kommen Cookie und Token zusammen beim Server an. Er vergleicht den Token mit dem gespeicherten Wert und führt die Aktion nur aus, wenn beide übereinstimmen. Abbildung~\ref{fig:token} stellt eine echte und eine gefälschte Anfrage gegenüber.
+
+\begin{figure}[htb]\centering
+\begin{tikzpicture}[font=\small,>={Stealth[length=6pt]},
+ k/.style={draw=black!60,fill=black!4,rounded corners=3pt,minimum width=4.3cm,minimum height=1.05cm,align=center}]
+\node[k](a){\textbf{Echte Seite}\\[-1pt]\footnotesize enthält den Token};
+\node[k,right=.9cm of a](b){Cookie: gültig\\[-1pt]Token: gültig};
+\node[k,draw=gruen,thick,fill=gruen!8,right=.9cm of b](c){\textbf{Server führt sie aus}\\[-1pt]\footnotesize beide Werte passen};
+\node[k,below=.4cm of a](d){\textbf{Fremde Website}\\[-1pt]\footnotesize kennt den Token nicht};
+\node[k,right=.9cm of d](e){Cookie: gültig\\[-1pt]\textbf{Token: fehlt}};
+\node[k,draw=rot,thick,fill=rot!8,right=.9cm of e](f){\textbf{Server lehnt sie ab}\\[-1pt]\footnotesize Fehler 403};
+\draw[->](a)--(b);\draw[->](b)--(c);\draw[->](d)--(e);\draw[->](e)--(f);
+\end{tikzpicture}
+\caption{Am fehlenden Token erkennt der Server die gefälschte Anfrage.}\label{fig:token}
+\end{figure}
+
+Entscheidend ist der Unterschied zwischen den beiden Werten. Das Cookie legt der Browser automatisch bei, den Token muss die Seite selbst mitschicken. Dafür müsste die fremde Website ihn kennen. Auslesen kann sie ihn nicht, denn die Same-Origin-Policy des Browsers verbietet ihr, den Inhalt einer anderen Website zu lesen. Erraten lässt er sich wegen seiner Länge auch nicht. Der Angriff aus Kapitel~\ref{sec:juice} würde damit scheitern, weil dem gefälschten Formular der Token fehlt.
+
+Speichert der Server keine Sitzungen, kann er den Token stattdessen mit einem geheimen Schlüssel signieren und fest an die Anmeldung binden. OWASP nennt dieses Verfahren \enquote{Signed Double-Submit Cookie}~\cite{owasp}.
+
+\subsection{SameSite-Cookies}
+
+Das Cookie-Attribut \code{SameSite} setzt schon im Browser an. Der Server legt damit fest, ob der Browser das Cookie auch bei Anfragen von fremden Websites mitschicken darf. Bei \code{Strict} bleibt es immer weg. Folgt der Benutzer einem Link aus einer E-Mail, erscheint er dann allerdings zunächst als abgemeldet. Bei \code{Lax} kommt das Cookie beim Klick auf einen Link mit, beim Formular einer fremden Website dagegen nicht. Für ein Login-Cookie ist das meist ein guter Mittelweg.
+
+Den Token ersetzt \code{SameSite} aber nicht. Weil \code{Lax} das Cookie bei Links weiterhin mitschickt, darf eine GET-Anfrage nie etwas verändern. Außerdem zählen alle Subdomains als dieselbe Website. Übernimmt ein Angreifer eine davon, hilft das Attribut nicht mehr~\cite{owasp}.
+
+\subsection{Herkunft der Anfrage prüfen}
+
+Moderne Browser teilen dem Server im Header \code{Sec-Fetch-Site} mit, ob eine Anfrage von der eigenen oder von einer fremden Website kommt. Der Server kann verändernde Anfragen von fremden Websites damit direkt ablehnen. Bei älteren Browsern ohne diesen Header prüft er stattdessen die Header \code{Origin} oder \code{Referer}~\cite{owasp}.
+
+Alle Maßnahmen haben eine gemeinsame Grenze: Enthält die Anwendung eine XSS-Lücke, läuft der Code des Angreifers in der echten Seite und kann den Token dort auslesen. Schutz vor CSRF setzt deshalb immer auch Schutz vor XSS voraus.
+
+\section{Aktuelle Vorfälle}
+
+Dass CSRF auch in der Praxis ausgenutzt wird, zeigt die Druckverwaltung \textbf{PaperCut}. Klickte ein angemeldeter Administrator auf einen präparierten Link, konnte der Angreifer Sicherheitseinstellungen ändern oder sogar eigenen Code ausführen. Die Lücke ist seit 2023 bekannt. Im Juli 2025 nahm die US-Behörde CISA sie in ihren Katalog aktiv ausgenutzter Schwachstellen auf~\cite{papercut}.
+
+Der zweite Fall betrifft \textbf{Ray}, ein Framework für KI-Anwendungen, und ist mit CSRF eng verwandt. Auch hier genügte es, dass ein Entwickler eine bösartige Website besuchte, während Ray auf seinem Rechner lief. Ray wollte Anfragen aus dem Browser am Header \code{User-Agent} erkennen, doch dieser lässt sich verändern. Zusammen mit einer weiteren Angriffstechnik, dem DNS-Rebinding, konnten Angreifer so Code auf dem Rechner ausführen. Behoben ist die Lücke seit Version 2.52.0. Seit August 2026 steht auch sie im Katalog der CISA~\cite{ray}.
+
+Vor allem der Fall Ray bestätigt die Empfehlung aus Kapitel~\ref{sec:schutz}: Eine selbst erdachte Prüfung wirkt schnell ausreichend, lässt sich aber leicht umgehen.
+
+\section{Fazit}
+
+CSRF beruht auf einem einfachen Mechanismus: Der Browser legt Cookies automatisch bei, und der Server hält das für die Zustimmung des Benutzers. Der Angriff auf den Juice Shop zeigt, dass dafür wenige Zeilen HTML genügen, wenn sich der Server allein auf das Cookie verlässt.
+
+Der Schutz ist gut verstanden und mit wenig Aufwand umsetzbar. An erster Stelle steht der CSRF-Schutz des Frameworks mit einem Token, den eine fremde Website nicht kennen kann. \code{SameSite} und die Prüfung der Herkunft ergänzen ihn, und GET-Anfragen dürfen nur lesen. Aktuelle Browser fangen zwar viele Angriffe ab, die Verantwortung bleibt aber bei der Anwendung. Für die Softwarequalität heißt das: Ob jede verändernde Anfrage ohne gültigen Token abgelehnt wird, gehört als fester Bestandteil in die Tests einer Webanwendung.
+
+{\small\sloppy
+\begin{thebibliography}{99}\setlength{\itemsep}{1pt}
+\bibitem{owasp} OWASP Foundation. \emph{Cross-Site Request Forgery Prevention Cheat Sheet}. \url{https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html} (besucht am 28.\,12.\,2026).
+\bibitem{cwe25} MITRE. \emph{2025 CWE Top 25 Most Dangerous Software Weaknesses}. \url{https://cwe.mitre.org/top25/archive/2025/2025_cwe_top25.html} (besucht am 28.\,12.\,2026).
+\bibitem{cwe26} MITRE. \emph{2026 CWE Top 25 -- Key Insights}. \url{https://cwe.mitre.org/top25/archive/2026/2026_key_insights.html} (besucht am 28.\,12.\,2026).
+\bibitem{mdn} MDN Web Docs. \emph{Cross-site request forgery (CSRF)}. \url{https://developer.mozilla.org/en-US/docs/Web/Security/Attacks/CSRF} (besucht am 28.\,12.\,2026).
+\bibitem{juice} B. Kimminich und OWASP Juice Shop contributors. \emph{Pwning OWASP Juice Shop -- Broken Access Control}. \url{https://pwning.owasp-juice.shop/companion-guide/latest/part2/broken-access-control.html} (besucht am 28.\,12.\,2026).
+\bibitem{juicesrc} OWASP Juice Shop. \emph{Quellcode: routes/updateUserProfile.ts}. \url{https://github.com/juice-shop/juice-shop/blob/master/routes/updateUserProfile.ts} (besucht am 28.\,12.\,2026).
+\bibitem{django} Django Software Foundation. \emph{Cross Site Request Forgery protection}. \url{https://docs.djangoproject.com/en/stable/ref/csrf/} (besucht am 28.\,12.\,2026).
+\bibitem{papercut} CVE Program. \emph{CVE-2023-2533: PaperCut NG/MF}, mit CISA-Eintrag vom 28.\,07.\,2025. \url{https://www.cve.org/CVERecord?id=CVE-2023-2533} (besucht am 28.\,12.\,2026).
+\bibitem{ray} CVE Program. \emph{CVE-2025-62593: Ray}, mit CISA-Eintrag vom 17.\,08.\,2026. \url{https://www.cve.org/CVERecord?id=CVE-2025-62593} (besucht am 28.\,12.\,2026).
+\end{thebibliography}}
+\end{document}

@@ -1,0 +1,13 @@
+CSRF nutzt aus, dass der Browser das Cookie automatisch mitschickt und der
+Server das für den Willen des Benutzers hält. Ein Entwickler sollte deshalb nie
+zulassen, dass sein Server eine Anfrage allein wegen des Cookies ausführt. Er
+braucht eine zweite Prüfung, die eine fremde Seite nicht liefern kann: einen
+CSRF-Token, ergänzt um eine Herkunftsprüfung, wobei GET-Anfragen nur lesen
+dürfen. Ergänzend sollten Sitzungs-Cookies nicht zu lange gültig bleiben; das ist
+kein Schutz, aber eine Prävention, die das Angriffsfenster verkleinert.
+
+Verlassen sollte er sich dabei nicht auf die Schutzmechanismen aktueller Browser,
+denn auf seine Seite greifen vielleicht auch ältere Geräte mit veralteten
+Browsern zu. Für die Softwarequalität heißt das: Der Schutz gehört getestet, am
+besten auch mit abgeschalteten Browser-Schutzmechanismen, um zu prüfen, ob der
+Server die gefälschte Anfrage auch dann noch selbst ablehnt.

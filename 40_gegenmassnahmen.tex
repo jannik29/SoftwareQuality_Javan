@@ -1,0 +1,129 @@
+% Einleitung und Empfehlung in eigenen Worten; Unterabschnitte noch AI-Entwurf.
+Alle Gegenmaßnahmen verfolgen dasselbe Ziel: Der Server soll erkennen, ob eine
+Anfrage wirklich von der eigenen Seite stammt. Tabelle~\ref{tab:schutz} zeigt,
+wogegen die einzelnen Maßnahmen helfen. Welche man wählt, hängt vom Aufbau der
+Anwendung und vom Aufwand ab, den man investieren kann.
+
+\begin{table}[htb]\centering\small
+\caption{Wirkung der Schutzmaßnahmen, eigene Zusammenstellung
+nach~\cite{noauthor_cross-site_nodate,noauthor_cross-site_nodate-1}. Token und
+Herkunftsprüfung werden üblicherweise nur bei verändernden Methoden wie POST
+angewendet, die Herkunftsprüfung lässt hier nur die exakt gleiche Adresse
+zu.}\label{tab:schutz}
+\setlength{\tabcolsep}{5pt}\begin{tabular}{@{}lccc@{}}\toprule
+\textbf{Schutzmaßnahme} & \textbf{Formular (POST)} & \textbf{Link (GET)} & \textbf{Formular (POST)}\\
+ & \textbf{fremde Website} & \textbf{fremde Website} & \textbf{eigene Subdomain}\\\midrule
+Kein Schutz (\code{SameSite=None}) & \nein & \nein & \nein\\
+\code{SameSite=Lax} & \ja & \nein & \nein\\
+\code{SameSite=Strict} & \ja & \ja & \nein\\
+CSRF-Token & \ja & \nein & \ja\\
+Herkunftsprüfung & \ja & \nein & \ja\\
+\textbf{Token und GET nur zum Lesen} & \ja & \ja & \ja\\\bottomrule
+\end{tabular}
+\end{table}
+
+Als schnellste erste Absicherung bietet sich \code{SameSite=Strict} an. Man muss
+dafür nicht in die Codebase eingreifen, sondern nur das Cookie anders setzen, und
+erreicht mit wenig Mitteln schon einen gewissen Schutz. Das funktioniert aber
+nur, solange Webserver und API von derselben Quelle kommen. Liegt die API auf
+einer anderen Domain, wird das Cookie auch im echten Betrieb nicht mehr
+mitgeschickt, und man kommt um einen eigenen CSRF-Token nicht herum. In diesem
+Fall sollte man zusätzlich festlegen, dass GET-Anfragen nur lesen dürfen, und als
+zweite Maßnahme die Herkunft der Anfrage prüfen. Ergänzend sollten
+Sitzungs-Cookies nicht zu lange gültig bleiben; das ist kein eigentlicher
+CSRF-Schutz, aber eine Prävention, die das Angriffsfenster verkleinert.
+
+\subsection{Den Framework-Schutz nutzen}
+
+Viele Web-Frameworks bringen einen fertigen CSRF-Schutz mit. OWASP empfiehlt,
+zuerst diesen zu verwenden, weil ihn die Entwickler des Frameworks pflegen und
+sich so weniger Fehler einschleichen~\cite{noauthor_cross-site_nodate}. Ein
+eigener Schutz wirkt zwar schnell geschrieben, hat aber viele Fallstricke: Der
+Token könnte erratbar sein, in einer Logdatei landen oder bei einem einzelnen
+Formular vergessen werden. Dem Angreifer genügt eine einzige solche Lücke.
+
+Ein Framework setzt dagegen an zentraler Stelle an. Django zum Beispiel prüft
+mit seinem CSRF-Schutz alle Anfragen, die nicht nur lesen. Fehlt der Token oder
+ist er falsch, antwortet der Server mit dem Fehler~403~\cite{django_csrf}. Neue
+Formulare sind dadurch automatisch abgedeckt. Vergisst ein Entwickler das
+Token-Feld, funktioniert das Formular nicht, und der Fehler fällt schon beim
+Testen auf statt erst bei einem Angriff.
+
+\subsection{Der CSRF-Token}
+
+Der CSRF-Token ist ein langer Zufallswert, den der Server erzeugt und zur
+Sitzung des Benutzers speichert. Er schreibt ihn in ein verstecktes Feld jedes
+Formulars, das er ausliefert:
+
+\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}
+<form action="/profile" method="POST">
+  <input type="hidden" name="csrf_token" value="k7Qz9...">
+  <input type="text" name="username">
+</form>
+\end{lstlisting}
+\end{minipage}
+
+Beim Absenden kommen Cookie und Token zusammen beim Server an. Er vergleicht den
+Token mit dem gespeicherten Wert und führt die Aktion nur aus, wenn beide
+übereinstimmen. Abbildung~\ref{fig:token} stellt eine echte und eine gefälschte
+Anfrage gegenüber.
+
+\begin{figure}[htb]\centering
+\begin{tikzpicture}[font=\small,>={Stealth[length=6pt]},
+ k/.style={draw=black!60,fill=black!4,rounded corners=3pt,minimum width=4.3cm,minimum height=1.05cm,align=center}]
+\node[k](a){\textbf{Echte Seite}\\[-1pt]\footnotesize enthält den Token};
+\node[k,right=.9cm of a](b){Cookie: gültig\\[-1pt]Token: gültig};
+\node[k,draw=gruen,thick,fill=gruen!8,right=.9cm of b](c){\textbf{Server führt sie aus}\\[-1pt]\footnotesize beide Werte passen};
+\node[k,below=.4cm of a](d){\textbf{Fremde Website}\\[-1pt]\footnotesize kennt den Token nicht};
+\node[k,right=.9cm of d](e){Cookie: gültig\\[-1pt]\textbf{Token: fehlt}};
+\node[k,draw=rot,thick,fill=rot!8,right=.9cm of e](f){\textbf{Server lehnt sie ab}\\[-1pt]\footnotesize Fehler 403};
+\draw[->](a)--(b);\draw[->](b)--(c);\draw[->](d)--(e);\draw[->](e)--(f);
+\end{tikzpicture}
+\caption{Am fehlenden Token erkennt der Server die gefälschte
+Anfrage.}\label{fig:token}
+\end{figure}
+
+Entscheidend ist der Unterschied zwischen den beiden Werten. Das Cookie legt der
+Browser automatisch bei, den Token muss die Seite selbst mitschicken. Dafür
+müsste die fremde Website ihn kennen. Auslesen kann sie ihn nicht, denn die
+Same-Origin-Policy des Browsers verbietet ihr, den Inhalt einer anderen Website
+zu lesen. Erraten lässt er sich wegen seiner Länge auch nicht. Der Angriff aus
+Kapitel~\ref{sec:beispiel} würde damit scheitern, weil dem gefälschten Formular
+der Token fehlt.
+
+Speichert der Server keine Sitzungen, kann er den Token stattdessen mit einem
+geheimen Schlüssel signieren und fest an die Anmeldung binden. OWASP nennt
+dieses Verfahren \enquote{Signed Double-Submit
+Cookie}~\cite{noauthor_cross-site_nodate}.
+
+\subsection{SameSite-Cookies}
+
+Das Cookie-Attribut \code{SameSite} setzt schon im Browser an. Der Server legt
+damit fest, ob der Browser das Cookie auch bei Anfragen von fremden Websites
+mitschicken darf. Bei \code{Strict} bleibt es immer weg. Folgt der Benutzer
+einem Link aus einer E-Mail, erscheint er dann allerdings zunächst als
+abgemeldet. Bei \code{Lax} kommt das Cookie beim Klick auf einen Link mit, beim
+Formular einer fremden Website dagegen nicht. Für ein Login-Cookie ist das meist
+ein guter Mittelweg.
+
+Den Token ersetzt \code{SameSite} aber nicht. Weil \code{Lax} das Cookie bei
+Links weiterhin mitschickt, darf eine GET-Anfrage nie etwas verändern. Außerdem
+zählen alle Subdomains als dieselbe Website. Übernimmt ein Angreifer eine davon,
+hilft das Attribut nicht mehr~\cite{noauthor_cross-site_nodate}.
+
+Man sollte zudem im Kopf behalten, dass \code{SameSite} vom Browser durchgesetzt
+wird. Als alleiniger Schutz reicht es deshalb nicht, die eigentliche Absicherung
+gehört in den Server.
+
+\subsection{Herkunft der Anfrage prüfen}
+
+Moderne Browser teilen dem Server im Header \code{Sec-Fetch-Site} mit, ob eine
+Anfrage von der eigenen oder von einer fremden Website kommt. Der Server kann
+verändernde Anfragen von fremden Websites damit direkt ablehnen. Bei älteren
+Browsern ohne diesen Header prüft er stattdessen die Header \code{Origin} oder
+\code{Referer}~\cite{noauthor_cross-site_nodate}.
+
+Alle Maßnahmen haben eine gemeinsame Grenze: Enthält die Anwendung eine
+XSS-Lücke, läuft der Code des Angreifers in der echten Seite und kann den Token
+dort auslesen. Schutz vor CSRF setzt deshalb immer auch Schutz vor XSS voraus.

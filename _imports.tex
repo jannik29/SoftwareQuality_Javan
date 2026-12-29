@@ -1,0 +1,52 @@
+
+\newcommand{\titel}{C11: Schutz vor Cross-Site Request Forgery}
+% \newcommand{\untertitel}{Untertitel: worum es im Einzelnen geht}
+\newcommand{\autor}{Jannik Erb}
+\newcommand{\datum}{\today}
+\newcommand{\modul}{Software Quality Engineering -- Secure Coding Workshop}
+% \newcommand{\pruefung}{Portfolioprüfung}
+
+% Hinweise ausblenden: die nächste Zeile auf \hinweisefalse ändern
+\newif\ifhinweise \hinweisetrue
+% -----------------------------------
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[ngerman]{babel}
+\usepackage{lmodern,microtype}
+\usepackage[a4paper,left=2.5cm,right=2.5cm,top=2.5cm,bottom=2.4cm]{geometry}
+\usepackage[autostyle,german=quotes]{csquotes}
+\usepackage{booktabs,array,xcolor,listings,fancyhdr,titlesec,caption,enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{xurl}
+\usepackage{hyperref}
+\hypersetup{pdftitle={\titel},pdfauthor={\autor},pdflang=de,
+  linkbordercolor={0.60 0 0},    % Querverweise (Kapitel, Abb., Listing): rot
+  citebordercolor={0 0.45 0.20}, % Literaturverweise: gruen
+  urlbordercolor={0 0 0.65}}     % URLs: blau
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt}
+\titleformat*{\section}{\large\bfseries}
+\titleformat*{\subsection}{\normalsize\bfseries}
+\titlespacing*{\section}{0pt}{14pt plus 2pt}{5pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 2pt}{3pt}
+\captionsetup{font=small,format=hang}
+\DeclareCaptionType{listing}[Listing][]
+\captionsetup[listing]{skip=2pt}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}\cfoot{\thepage}
+\fancypagestyle{erste}{\fancyhf{}\lhead{\small \modul}\cfoot{\thepage}}
+\lstset{basicstyle=\ttfamily\footnotesize,backgroundcolor=\color{black!4},frame=single,rulecolor=\color{black!25},
+ columns=fullflexible,keepspaces=true,showstringspaces=false,aboveskip=6pt,belowskip=6pt,literate={ä}{{\"a}}1{ö}{{\"o}}1{ü}{{\"u}}1{Ä}{{\"A}}1{Ö}{{\"O}}1{Ü}{{\"U}}1{ß}{{\ss{}}}1{…}{{\ldots}}1}
+\definecolor{rot}{RGB}{176,36,36}\definecolor{gruen}{RGB}{32,120,60}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\ja}{\textcolor{gruen}{ja}}
+\newcommand{\nein}{\textcolor{rot}{nein}}
+\newcommand{\hinweis}[1]{\ifhinweise{\color{black!55}\itshape #1\par}\fi}
+
+
+\usepackage[backend=bibtex,style=numeric,sorting=none]{biblatex}
+\addbibresource{literatur.bib}
+\addbibresource{literatur_ai.bib}
+
+\usepackage[nohyperlinks]{acronym}
+% \usepackage[nohyperlinks,printonlyused]{acronym} % nur verwendete
