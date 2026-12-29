@@ -34,20 +34,37 @@
     \field{urlyear}{2026}
   \endentry
 
-  \entry{noauthor_cross-site_nodate-1}{online}{}{}
+  \entry{barth_http_2011}{report}{}{}
+    \name{author}{1}{}{%
+      {{hash=BA}{%
+         family={Barth},
+         familyi={B\bibinitperiod},
+         given={A.},
+         giveni={A\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{BA1}
+    \strng{fullhash}{BA1}
+    \field{labelnamesource}{author}
     \field{labeltitlesource}{title}
     \field{abstract}{%
-    Bei einem Cross-Site-Request-Forgery-Angriff ({CSRF}) bringt ein Angreifer den Benutzer oder den Browser dazu, von einer bösartigen Website aus eine {HTTP}-Anfrage an die Zielwebsite zu senden. Die Anfrage enthält die Zugangsdaten des Benutzers und veranlasst den Server zu einer schädlichen Aktion, weil er annimmt, der Benutzer habe sie beabsichtigt.%
+    This document defines the {HTTP} Cookie and Set-Cookie header fields. These header fields can be used by {HTTP} servers to store state (called cookies) at {HTTP} user agents, letting the servers maintain a stateful session over the mostly stateless {HTTP} protocol. Although cookies have many historical infelicities that degrade their security and privacy, the Cookie and Set-Cookie header fields are widely used on the Internet. This document obsoletes {RFC} 2965. [{STANDARDS}-{TRACK}]%
     }
-    \field{titleaddon}{{MDN} Web Docs}
-    \field{title}{Cross-Site Request Forgery ({CSRF}) - Security {\textbar} {MDN}}
+    \verb{doi}
+    \verb 10.17487/RFC6265
+    \endverb
+    \field{note}{Num Pages: 37}
+    \field{number}{{RFC} 6265}
+    \field{title}{{HTTP} State Management Mechanism}
     \verb{url}
-    \verb https://developer.mozilla.org/de/docs/Web/Security/Attacks/CSRF
+    \verb https://datatracker.ietf.org/doc/rfc6265
     \endverb
-    \field{langid}{german}
-    \verb{file}
-    \verb Snapshot:/Users/jannikerb/Zotero/storage/5WYGJC5V/CSRF.html:text/html
-    \endverb
+    \list{institution}{1}{%
+      {Internet Engineering Task Force}%
+    }
+    \field{type}{Request for Comments}
+    \field{month}{04}
+    \field{year}{2011}
     \field{urlday}{28}
     \field{urlmonth}{12}
     \field{urlyear}{2026}
@@ -89,42 +106,6 @@
     \verb https://cwe.mitre.org/top25/archive/2026/2026_key_insights.html
     \endverb
     \field{urlday}{29}
-    \field{urlmonth}{12}
-    \field{urlyear}{2026}
-  \endentry
-
-  \entry{barth_http_2011}{report}{}{}
-    \name{author}{1}{}{%
-      {{hash=BA}{%
-         family={Barth},
-         familyi={B\bibinitperiod},
-         given={A.},
-         giveni={A\bibinitperiod},
-      }}%
-    }
-    \strng{namehash}{BA1}
-    \strng{fullhash}{BA1}
-    \field{labelnamesource}{author}
-    \field{labeltitlesource}{title}
-    \field{abstract}{%
-    This document defines the {HTTP} Cookie and Set-Cookie header fields. These header fields can be used by {HTTP} servers to store state (called cookies) at {HTTP} user agents, letting the servers maintain a stateful session over the mostly stateless {HTTP} protocol. Although cookies have many historical infelicities that degrade their security and privacy, the Cookie and Set-Cookie header fields are widely used on the Internet. This document obsoletes {RFC} 2965. [{STANDARDS}-{TRACK}]%
-    }
-    \verb{doi}
-    \verb 10.17487/RFC6265
-    \endverb
-    \field{note}{Num Pages: 37}
-    \field{number}{{RFC} 6265}
-    \field{title}{{HTTP} State Management Mechanism}
-    \verb{url}
-    \verb https://datatracker.ietf.org/doc/rfc6265
-    \endverb
-    \list{institution}{1}{%
-      {Internet Engineering Task Force}%
-    }
-    \field{type}{Request for Comments}
-    \field{month}{04}
-    \field{year}{2011}
-    \field{urlday}{28}
     \field{urlmonth}{12}
     \field{urlyear}{2026}
   \endentry
@@ -201,6 +182,25 @@
     \verb rProfile.ts
     \endverb
     \field{urlday}{29}
+    \field{urlmonth}{12}
+    \field{urlyear}{2026}
+  \endentry
+
+  \entry{noauthor_cross-site_nodate-1}{online}{}{}
+    \field{labeltitlesource}{title}
+    \field{abstract}{%
+    Bei einem Cross-Site-Request-Forgery-Angriff ({CSRF}) bringt ein Angreifer den Benutzer oder den Browser dazu, von einer bösartigen Website aus eine {HTTP}-Anfrage an die Zielwebsite zu senden. Die Anfrage enthält die Zugangsdaten des Benutzers und veranlasst den Server zu einer schädlichen Aktion, weil er annimmt, der Benutzer habe sie beabsichtigt.%
+    }
+    \field{titleaddon}{{MDN} Web Docs}
+    \field{title}{Cross-Site Request Forgery ({CSRF}) - Security {\textbar} {MDN}}
+    \verb{url}
+    \verb https://developer.mozilla.org/de/docs/Web/Security/Attacks/CSRF
+    \endverb
+    \field{langid}{german}
+    \verb{file}
+    \verb Snapshot:/Users/jannikerb/Zotero/storage/5WYGJC5V/CSRF.html:text/html
+    \endverb
+    \field{urlday}{28}
     \field{urlmonth}{12}
     \field{urlyear}{2026}
   \endentry

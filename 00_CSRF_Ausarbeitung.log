@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.6.30)  29 DEC 2026 14:13
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.6.30)  29 DEC 2026 14:35
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -851,7 +851,7 @@ LaTeX Font Info:    Trying to load font information for T1+lmr on input line 6.
 File: t1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 ) (./00_CSRF_Ausarbeitung.aux
 Package babel Info: 'ngerman' activates 'german' shorthands.
-(babel)             Reported on input line 28.
+(babel)             Reported on input line 25.
 )
 \openout1 = `00_CSRF_Ausarbeitung.aux'.
 
@@ -991,8 +991,8 @@ Package biblatex Info: Reference section=0 on input line 6.
 Package biblatex Info: Reference segment=0 on input line 6.
  (./10_Einordnung_Problemstellung.tex
 Package acronym Info: Label `acro:RFC' newly defined as it shall be overridden
-although it is yet undefined on input line 29.
-LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 32.
+although it is yet undefined on input line 16.
+LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 19.
  (/usr/local/texlive/2026/texmf-dist/tex/latex/lm/t1lmtt.fd
 File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
@@ -1001,67 +1001,68 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
 Package acronym Info: Label `acro:XSS' newly defined as it shall be overridden
-although it is yet undefined on input line 44.
+although it is yet undefined on input line 31.
 Package acronym Info: Label `acro:CSRF' newly defined as it shall be overridden
-although it is yet undefined on input line 44.
+although it is yet undefined on input line 31.
 
-Underfull \hbox (badness 10000) in paragraph at lines 43--47
+Underfull \hbox (badness 10000) in paragraph at lines 30--34
 
  []
 
 
 Package caption Warning: \setcaptiontype
-(caption)                outside box or environment on input line 54.
+(caption)                outside box or environment on input line 43.
 See the caption package documentation for explanation.
 
 
 Package caption Warning: The option `hypcap=true' will be ignored for this
-(caption)                particular \caption on input line 54.
+(caption)                particular \caption on input line 43.
 See the caption package documentation for explanation.
 
-Package hyperref Info: bookmark level for unknown listing defaults to 0 on input line 54.
-) (./20_funktionsweise.tex [1{/usr/local/texlive/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-ec.enc}
-
-]
+Package hyperref Info: bookmark level for unknown listing defaults to 0 on input line 43.
+) (./20_funktionsweise.tex
 Underfull \hbox (badness 10000) in paragraph at lines 32--41
 
  []
 
+[1{/usr/local/texlive/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-ec.enc}
+
+]
 LaTeX Font Info:    Trying to load font information for TS1+lmr on input line 45.
-(/usr/local/texlive/2026/texmf-dist/tex/latex/lm/ts1lmr.fd
+ (/usr/local/texlive/2026/texmf-dist/tex/latex/lm/ts1lmr.fd
 File: ts1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )) (./30_praxisbeispiel.tex [2{/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-ts1.enc}]
 
 Package caption Warning: The option `hypcap=true' will be ignored for this
-(caption)                particular \caption on input line 44.
+(caption)                particular \caption on input line 41.
 See the caption package documentation for explanation.
 
-LaTeX Font Info:    Trying to load font information for OT1+lmr on input line 46.
+LaTeX Font Info:    Trying to load font information for OT1+lmr on input line 43.
 (/usr/local/texlive/2026/texmf-dist/tex/latex/lm/ot1lmr.fd
 File: ot1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
-LaTeX Font Info:    Trying to load font information for OML+lmm on input line 46.
+LaTeX Font Info:    Trying to load font information for OML+lmm on input line 43.
  (/usr/local/texlive/2026/texmf-dist/tex/latex/lm/omllmm.fd
 File: omllmm.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
-LaTeX Font Info:    Trying to load font information for OMS+lmsy on input line 46.
+LaTeX Font Info:    Trying to load font information for OMS+lmsy on input line 43.
  (/usr/local/texlive/2026/texmf-dist/tex/latex/lm/omslmsy.fd
 File: omslmsy.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
-LaTeX Font Info:    Trying to load font information for OMX+lmex on input line 46.
+LaTeX Font Info:    Trying to load font information for OMX+lmex on input line 43.
  (/usr/local/texlive/2026/texmf-dist/tex/latex/lm/omxlmex.fd
 File: omxlmex.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <10.95> on input line 46.
+(Font)              <10.95> on input line 43.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <8> on input line 46.
+(Font)              <8> on input line 43.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <6> on input line 46.
+(Font)              <6> on input line 43.
 
 
 Package caption Warning: The option `hypcap=true' will be ignored for this
-(caption)                particular \caption on input line 70.
+(caption)                particular \caption on input line 69.
 See the caption package documentation for explanation.
 
 ) (./40_gegenmassnahmen.tex
@@ -1071,11 +1072,11 @@ LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <7> on input line 13.
 LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <5> on input line 13.
- [3] [4]) (./50_aktuelle_vorfaelle.tex) (./60_fazit.tex) (./05_abkuerzungen.tex [5])
+ [3] [4]) (./50_aktuelle_vorfaelle.tex) (./60_fazit.tex) (./05_abkuerzungen.tex)
 Package microtype Info: Character `029' is missing
 (microtype)             in font `T1/lmr/m/sc/10.95'.
 (microtype)             Ignoring protrusion settings for this character.
- [6] (./00_CSRF_Ausarbeitung.aux)
+ [5] [6] (./00_CSRF_Ausarbeitung.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
@@ -1096,18 +1097,18 @@ Package logreq Info: Writing requests to '00_CSRF_Ausarbeitung.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 36634 strings out of 467525
- 686507 string characters out of 5418982
- 1358547 words of memory out of 5000000
- 64799 multiletter control sequences out of 15000+600000
- 697845 words of font info for 158 fonts, out of 8000000 for 9000
+ 36616 strings out of 467525
+ 686263 string characters out of 5418982
+ 1356547 words of memory out of 5000000
+ 64796 multiletter control sequences out of 15000+600000
+ 692557 words of font info for 150 fonts, out of 8000000 for 9000
  1143 hyphenation exceptions out of 8191
  107i,12n,110p,2004b,2371s stack positions out of 10000i,1000n,20000p,200000b,200000s
-</usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmbx10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmbx12.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmbxi10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmcsc10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmr10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmr12.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmr9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmri10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmtt10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmtt9.pfb>
-Output written on 00_CSRF_Ausarbeitung.pdf (6 pages, 303650 bytes).
+</usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmbx10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmbx12.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmcsc10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmr10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmr12.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmr9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmri10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmtt10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmtt9.pfb>
+Output written on 00_CSRF_Ausarbeitung.pdf (6 pages, 281180 bytes).
 PDF statistics:
- 237 PDF objects out of 1000 (max. 8388607)
- 203 compressed objects within 3 object streams
+ 230 PDF objects out of 1000 (max. 8388607)
+ 199 compressed objects within 2 object streams
  53 named destinations out of 1000 (max. 500000)
- 40541 words of extra memory for PDF output out of 42996 (max. 10000000)
+ 38493 words of extra memory for PDF output out of 42996 (max. 10000000)
 

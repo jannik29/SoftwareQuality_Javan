@@ -1,29 +1,16 @@
-% TODO: Diese vier Punkte gehoeren an den Anfang von Kapitel 1 (Einordnung).
-% Sie stehen hier grau als \hinweis, damit du sie im PDF siehst. In eigene Worte
-% bringen, dann das graue Flag entfernen (in _imports.tex \hinweisetrue wieder
-% auf \hinweisefalse setzen). Quellen sind schon gesetzt.
-\hinweis{\textbf{[Einordnung -- noch in eigene Worte bringen]}\par
-\textbf{Was ist CSRF?} CSRF bringt den Browser eines angemeldeten Benutzers
-dazu, ungewollt eine verändernde Anfrage an eine Anwendung zu senden; weil der
-Browser das Cookie automatisch mitschickt, hält der Server sie für
-echt~\cite{noauthor_cross-site_nodate}.\par
-\textbf{Das Problem.} Das Cookie beweist nur, dass die Anfrage aus dem Browser
-des Benutzers kommt, nicht, dass er die Aktion wollte. Genau diese Verwechslung
-nutzt CSRF aus.\par
-\textbf{Abgrenzung zu XSS.} Bei XSS läuft der Code des Angreifers in der echten
-Seite und kann dort Daten lesen; bei CSRF bleibt er außen vor und löst nur eine
-Aktion aus, ohne die Antwort zu sehen~\cite{noauthor_cross-site_nodate-1}.\par
-\textbf{Warum heute wichtig.} In der MITRE-Rangliste der gefährlichsten
-Schwachstellen lag CSRF 2025 auf Platz~3~\cite{mitre_cwe25} und 2026 nur noch
-auf Platz~44; der Rückgang liegt an der stärkeren Gewichtung der Ausnutzbarkeit,
-trotzdem waren CSRF 2026 noch 1.272 CVE-Einträge zugeordnet~\cite{mitre_cwe26}.}
-
 Auf Webseiten werden Cookies verwendet, womit der Client (der Browser des
 Benutzers) mit dem Server kommunizieren kann, ohne sich vor jedem Request an den
 Server neu anmelden zu müssen. So bekommt ein Benutzer, wenn er sich auf der
 Webseite mit dem erstmaligen Login anmeldet, ein Cookie ausgestellt. Die Dauer,
 wie lange ein Cookie valide ist, kann durch die Entwickler der Webseite und
 teilweise auch durch den Benutzer bestimmt werden.
+
+CSRF nutzt dies aus und bringt den Browser eines angemeldeten Benutzers dazu,
+ungewollt eine Anfrage die eine Aktion auslöst an eine andere Seite zu 
+senden~\cite{noauthor_cross-site_nodate}.
+Anders als ebi XSS funktioniert diese Angriffsmethode nur bei Requests die eine Aktion
+auslösen. Der Angreifer kann nicht direkt mitlesen und erhält auch keinen direkten
+Hinweis ob sein Angriff funktioniert hat.
 
 Das Cookie wird von dem Browser mit einer Verknüpfung zur Domain gespeichert.
 Dies wurde im Standard \ac{RFC} 6265 (siehe \cite{barth_http_2011}) festgelegt
@@ -48,8 +35,18 @@ ausnutzt. \\
 Ausgestellt wird das Cookie durch den Server, indem er in seiner Antwort den
 Header \texttt{Set-Cookie} mitsendet, siehe \autoref{lst:cookie_example}.
 
+\medskip
+
 \begin{lstlisting}
 Set-Cookie: session=abc123; Domain=bank.example; Secure; HttpOnly
 \end{lstlisting}
 \captionof{listing}{Beispiel eines Cookie Attributs}
 \label{lst:cookie_example}
+
+\medskip
+\medskip
+
+In der MITRE-Rangliste der gefährlichsten
+Schwachstellen lag \ac{CSRF} 2025 auf Platz~3~\cite{mitre_cwe25}. 2026 rutschte
+die Schwachstelleauf Platz 44 zurück. Dennoch wurden 2026 bei \ac{CSRF} noch
+1.272 CVE-Einträge zugeordnet~\cite{mitre_cwe26}

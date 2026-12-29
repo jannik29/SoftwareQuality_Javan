@@ -363,8 +363,6 @@ INPUT ./10_Einordnung_Problemstellung.tex
 INPUT ./10_Einordnung_Problemstellung.tex
 INPUT ./10_Einordnung_Problemstellung.tex
 INPUT 10_Einordnung_Problemstellung.tex
-INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/lm/ec-lmri10.tfm
-INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/lm/ec-lmbxi10.tfm
 INPUT /usr/local/texlive/2026/texmf-dist/tex/latex/lm/t1lmtt.fd
 INPUT /usr/local/texlive/2026/texmf-dist/tex/latex/lm/t1lmtt.fd
 INPUT /usr/local/texlive/2026/texmf-dist/tex/latex/lm/t1lmtt.fd
@@ -443,6 +441,7 @@ INPUT ./05_abkuerzungen.tex
 INPUT ./05_abkuerzungen.tex
 INPUT ./05_abkuerzungen.tex
 INPUT 05_abkuerzungen.tex
+INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/lm/ec-lmri10.tfm
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/lm/ec-lmcsc10.tfm
 INPUT 00_CSRF_Ausarbeitung.aux
 INPUT ./00_CSRF_Ausarbeitung.out
@@ -451,7 +450,6 @@ INPUT 00_CSRF_Ausarbeitung.run.xml
 OUTPUT 00_CSRF_Ausarbeitung.run.xml
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmbx10.pfb
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmbx12.pfb
-INPUT /usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmbxi10.pfb
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmcsc10.pfb
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmr10.pfb
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmr12.pfb

@@ -1,10 +1,3 @@
-% Schlussabsatz in eigenen Worten; Einleitung und Code-Erklaerung noch AI-Entwurf.
-
-% Der OWASP Juice Shop ist ein absichtlich unsicherer Webshop, an dem sich
-% Angriffe gefahrlos üben lassen. Eine seiner Aufgaben besteht darin, den Namen
-% eines angemeldeten Benutzers von einer fremden Website aus zu
-
-
 Um den Fehler in der Praxis zu simulieren, wird das Projekt Juice Shop von OWASP
 verwendet, das für das Üben verschiedener Schwachstellen entwickelt
 wurde~\cite{noauthor_learning_nodate}. Die Aufgabe verlangt, den Benutzernamen
@@ -30,9 +23,13 @@ Am Beispiel von Firefox muss folgende Vorbereitung getroffen werden:
 \end{itemize}
 \end{samepage} 
 
+\medskip
+
 Für die Attacke muss der Request bekannt sein. Dafür ändert man einmal den
 Benutzernamen und vermerkt Adresse und Body. Für die Änderung wird ein
 \texttt{POST}-Request an die URL \texttt{http://localhost:3000/profile} gesendet.
+
+\medskip
 
 Der Body des Requests enthält das Feld \texttt{username}:
 
@@ -46,6 +43,8 @@ username=SuperUser
 \end{minipage}
 
 \medskip
+\medskip
+
 Im Quellcode ist zu sehen, dass der Server den Benutzer dabei
 nur über das Cookie \code{token} erkennt und den Namen danach sofort
 übernimmt~\cite{juice_source}. Damit sind alle drei Bedingungen aus
@@ -72,18 +71,18 @@ rendert. Dort wird der folgende Angriffscode eingefügt
 \end{minipage}
 
 \medskip
-Öffnet ein angemeldetes Opfer diese Seite, sieht es nur die
-Gewinnspiel-Überschrift. Im Hintergrund schickt das Skript das versteckte
-Formular aber sofort an den Juice Shop. Der Browser legt das Session-Cookie
-automatisch bei, und der Benutzername ändert sich zu \code{CSRF\_Pwned}, ohne
-dass das Opfer etwas anklickt. Bei einem Benutzernamen ist der Schaden gering.
-Nach demselben Muster ließe sich aber jede Aktion auslösen, die nur über das
-Cookie abgesichert ist.
+\medskip
+
+Sobald ein angemeldeter Benutzer die Seite öffnet, sieht er das Gewinnspiel
+Im Hintergrund wird das Skript schon gesendet ohne das der Benutzer eine Aktion
+aktiv auslösen muss. Der Browser hängt alsbald das Session-Cookie automatisch an
+und der Benutzername ändert sich zu \code{CSRF\_Pwned}.
+Dieses Verfahren ließe sich auch mit anderen Aktionen ausführen, die lediglich
+mit dem Session-Cookie abgesichert sind.
 
 Dass der Angriff mit Standardeinstellungen eines aktuellen Browsers scheitert
-und erst nach dem Abschalten der Sicherheit gelingt, heißt nicht, dass der Server
-sicher ist. Darauf kann man sich nicht verlassen: Der Browser des Opfers ist
-vielleicht veraltet, oder es ist ein anderer Browser, etwa auf einem
-Embedded-Gerät. So schützt der Browser höchstens das Opfer, die Lücke im Server
-bleibt bestehen. Deshalb muss der Schutz im Server liegen, wie
-Kapitel~\ref{sec:massnahmen} zeigt.
+und erst nach dem Abschalten der Sicherheit gelingt dient zwas als Schutz gegen \ac{CSRF}, 
+heißt nicht, dass der Server sicher ist. Die Sicherheit ist dennoch in den Händen der
+Entwickler, da veraltete Browserversionen oder macnhe Embedded-Gerät diesen Schutz
+nicht direkt integriert haben. Auf diesen Geräten bliebe die Lücke im Server bestehen.
+Dafür gibt es einige Maßnahmen die das Kapitel~\ref{sec:massnahmen} zeigt.
