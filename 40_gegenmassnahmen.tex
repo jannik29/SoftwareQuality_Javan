@@ -16,7 +16,7 @@ zu.}\label{tab:schutz}
 Kein Schutz (\code{SameSite=None}) & \nein & \nein & \nein\\
 \code{SameSite=Lax} & \ja & \nein & \nein\\
 \code{SameSite=Strict} & \ja & \ja & \nein\\
-CSRF-Token & \ja & \nein & \ja\\
+\ac{CSRF}-Token & \ja & \nein & \ja\\
 Herkunftsprüfung & \ja & \nein & \ja\\
 \textbf{Token und GET nur zum Lesen} & \ja & \ja & \ja\\\bottomrule
 \end{tabular}
@@ -25,17 +25,17 @@ Herkunftsprüfung & \ja & \nein & \ja\\
 Als schnellste erste Absicherung bietet sich \code{SameSite=Strict} an. Man muss
 dafür nicht in die Codebase eingreifen, sondern nur das Cookie anders setzen, und
 erreicht mit wenig Mitteln schon einen gewissen Schutz. Das funktioniert aber
-nur, solange Webserver und API von derselben Quelle kommen. Liegt die API auf
+nur, solange Webserver und \ac{API} von derselben Quelle kommen. Liegt die \ac{API} auf
 einer anderen Domain, wird das Cookie auch im echten Betrieb nicht mehr
-mitgeschickt, und man kommt um einen eigenen CSRF-Token nicht herum. In diesem
+mitgeschickt, und man kommt um einen eigenen \ac{CSRF}-Token nicht herum. In diesem
 Fall sollte man zusätzlich festlegen, dass GET-Anfragen nur lesen dürfen, und als
 zweite Maßnahme die Herkunft der Anfrage prüfen. Ergänzend sollten
 Sitzungs-Cookies nicht zu lange gültig bleiben; das ist kein eigentlicher
-CSRF-Schutz, aber eine Prävention, die das Angriffsfenster verkleinert.
+\ac{CSRF}-Schutz, aber eine Prävention, die das Angriffsfenster verkleinert.
 
 \subsection{Den Framework-Schutz nutzen}
 
-Viele Web-Frameworks bringen einen fertigen CSRF-Schutz mit. OWASP empfiehlt,
+Viele Web-Frameworks bringen einen fertigen \ac{CSRF}-Schutz mit. \ac{OWASP} empfiehlt,
 zuerst diesen zu verwenden, weil ihn die Entwickler des Frameworks pflegen und
 sich so weniger Fehler einschleichen~\cite{noauthor_cross-site_nodate}. Ein
 eigener Schutz wirkt zwar schnell geschrieben, hat aber viele Fallstricke: Der
@@ -43,7 +43,7 @@ Token könnte erratbar sein, in einer Logdatei landen oder bei einem einzelnen
 Formular vergessen werden. Dem Angreifer genügt eine einzige solche Lücke.
 
 Ein Framework setzt dagegen an zentraler Stelle an. Django zum Beispiel prüft
-mit seinem CSRF-Schutz alle Anfragen, die nicht nur lesen. Fehlt der Token oder
+mit seinem \ac{CSRF}-Schutz alle Anfragen, die nicht nur lesen. Fehlt der Token oder
 ist er falsch, antwortet der Server mit dem Fehler~403~\cite{django_csrf}. Neue
 Formulare sind dadurch automatisch abgedeckt. Vergisst ein Entwickler das
 Token-Feld, funktioniert das Formular nicht, und der Fehler fällt schon beim
@@ -51,7 +51,7 @@ Testen auf statt erst bei einem Angriff.
 
 \subsection{Der CSRF-Token}
 
-Der CSRF-Token ist ein langer Zufallswert, den der Server erzeugt und zur
+Der \ac{CSRF}-Token ist ein langer Zufallswert, den der Server erzeugt und zur
 Sitzung des Benutzers speichert. Er schreibt ihn in ein verstecktes Feld jedes
 Formulars, das er ausliefert:
 
@@ -93,7 +93,7 @@ Kapitel~\ref{sec:beispiel} würde damit scheitern, weil dem gefälschten Formula
 der Token fehlt.
 
 Speichert der Server keine Sitzungen, kann er den Token stattdessen mit einem
-geheimen Schlüssel signieren und fest an die Anmeldung binden. OWASP nennt
+geheimen Schlüssel signieren und fest an die Anmeldung binden. \ac{OWASP} nennt
 dieses Verfahren \enquote{Signed Double-Submit
 Cookie}~\cite{noauthor_cross-site_nodate}.
 
@@ -125,5 +125,5 @@ Browsern ohne diesen Header prüft er stattdessen die Header \code{Origin} oder
 \code{Referer}~\cite{noauthor_cross-site_nodate}.
 
 Alle Maßnahmen haben eine gemeinsame Grenze: Enthält die Anwendung eine
-XSS-Lücke, läuft der Code des Angreifers in der echten Seite und kann den Token
-dort auslesen. Schutz vor CSRF setzt deshalb immer auch Schutz vor XSS voraus.
+\ac{XSS}-Lücke, läuft der Code des Angreifers in der echten Seite und kann den Token
+dort auslesen. Schutz vor \ac{CSRF} setzt deshalb immer auch Schutz vor \ac{XSS} voraus.

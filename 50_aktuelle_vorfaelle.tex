@@ -1,11 +1,11 @@
-Dass CSRF real ausgenutzt wird und kein rein theoretisches Problem ist, zeigt
+Dass \ac{CSRF} real ausgenutzt wird und kein rein theoretisches Problem ist, zeigt
 der Fall der Druckverwaltung \textbf{PaperCut}. Klickte ein angemeldeter
 Administrator auf einen präparierten Link, ließen sich darüber
 Sicherheitseinstellungen ändern oder sogar Code ausführen. Die Lücke ist seit
-2023 als CVE bekannt und wurde im Juli 2025 von der US-Behörde CISA in den
+2023 als \ac{CVE} bekannt und wurde im Juli 2025 von der US-Behörde \ac{CISA} in den
 Katalog aktiv ausgenutzter Schwachstellen
-aufgenommen~\cite{cve_papercut,cisa_kev}. Dass CSRF zudem kein neues Problem
-ist, zeigte sich bereits 2019 bei Facebook: Über eine CSRF-Lücke ließ sich dort
+aufgenommen~\cite{cve_papercut,cisa_kev}. Dass \ac{CSRF} zudem kein neues Problem
+ist, zeigte sich bereits 2019 bei Facebook: Über eine \ac{CSRF}-Lücke ließ sich dort
 das Konto eines Opfers übernehmen~\cite{facebook_csrf_2019}.
 
 Dass solche Lücken bestehen bleiben, liegt auch daran, dass man sich nicht auf
@@ -13,5 +13,5 @@ den Browser verlassen kann. Gerade durch viele neue und mobile Geräte sind
 unterschiedliche Browser und Versionen im Einsatz, die ein Cookie anders
 behandeln. Geschützt hätte PaperCut eine serverseitige Maßnahme:
 \code{SameSite=Strict}, falls nicht ohnehin gesetzt, vor allem aber eine
-Herkunftsprüfung oder, noch konsequenter, ein CSRF-Token zusammen mit der Regel,
+Herkunftsprüfung oder, noch konsequenter, ein \ac{CSRF}-Token zusammen mit der Regel,
 dass GET-Anfragen nur lesen.

@@ -5,10 +5,10 @@ Webseite mit dem erstmaligen Login anmeldet, ein Cookie ausgestellt. Die Dauer,
 wie lange ein Cookie valide ist, kann durch die Entwickler der Webseite und
 teilweise auch durch den Benutzer bestimmt werden.
 
-CSRF nutzt dies aus und bringt den Browser eines angemeldeten Benutzers dazu,
+\ac{CSRF} nutzt dies aus und bringt den Browser eines angemeldeten Benutzers dazu,
 ungewollt eine Anfrage, die eine Aktion auslöst, an eine andere Seite zu
 senden~\cite{noauthor_cross-site_nodate}.
-Anders als bei XSS funktioniert diese Angriffsmethode nur bei Requests, die eine Aktion
+Anders als bei \ac{XSS} funktioniert diese Angriffsmethode nur bei Requests, die eine Aktion
 auslösen. Der Angreifer kann nicht direkt mitlesen und erhält auch keinen direkten
 Hinweis, ob sein Angriff funktioniert hat.
 
@@ -49,4 +49,4 @@ Set-Cookie: session=abc123; Domain=bank.example; Secure; HttpOnly
 In der MITRE-Rangliste der gefährlichsten
 Schwachstellen lag \ac{CSRF} 2025 auf Platz~3~\cite{mitre_cwe25}. 2026 rutschte
 die Schwachstelle auf Platz 44 zurück. Dennoch wurden 2026 bei \ac{CSRF} noch
-1.272 CVE-Einträge zugeordnet~\cite{mitre_cwe26}.
+1.272 \ac{CVE}-Einträge zugeordnet~\cite{mitre_cwe26}.

@@ -17,7 +17,7 @@
 \node[draw=rot,thick,fill=rot!8,rounded corners=3pt,minimum width=4.1cm,
  minimum height=.7cm] at (11.2,-6.4) {6. Bank führt sie aus};
 \end{tikzpicture}
-\caption{Ablauf eines CSRF-Angriffs. In Schritt~5 legt der Browser das Cookie
+\caption{Ablauf eines \ac{CSRF}-Angriffs. In Schritt~5 legt der Browser das Cookie
 automatisch bei.}\label{fig:ablauf}
 \end{figure}
 
@@ -49,7 +49,7 @@ Für einen erfolgreichen Angriff müssen drei Dinge erfüllt sein:
  zusätzlich zum Cookie noch eine andere Überprüfung mitsenden, würde der Angriff auffallen,
  weil das Flag im Request fehlen würde.
 
-\item \textbf{Die API-Requests sind bekannt.} Der Angreifer muss den Request,
+\item \textbf{Die \ac{API}-Requests sind bekannt.} Der Angreifer muss den Request,
  also den Endpoint und den Body des Requests kennen, sonst würde die Anfrage fehlschlagen.
 
 \end{itemize}
