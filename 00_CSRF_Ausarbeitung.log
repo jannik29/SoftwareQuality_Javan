@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.6.30)  29 DEC 2026 20:57
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.6.30)  29 DEC 2026 21:09
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1087,7 +1087,7 @@ LaTeX Font Info:    External font `lmex10' loaded for size
  [3]
 
 Package caption Warning: The option `hypcap=true' will be ignored for this
-(caption)                particular \caption on input line 66.
+(caption)                particular \caption on input line 67.
 See the caption package documentation for explanation.
 
 [4]) (./50_aktuelle_vorfaelle.tex
@@ -1118,18 +1118,18 @@ Package logreq Info: Writing requests to '00_CSRF_Ausarbeitung.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 36643 strings out of 467525
- 686702 string characters out of 5418982
+ 36641 strings out of 467525
+ 686680 string characters out of 5418982
  1357057 words of memory out of 5000000
  64833 multiletter control sequences out of 15000+600000
- 692066 words of font info for 145 fonts, out of 8000000 for 9000
+ 691994 words of font info for 144 fonts, out of 8000000 for 9000
  1143 hyphenation exceptions out of 8191
  107i,12n,110p,2004b,2371s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmbx10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmbx12.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmcsc10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmr10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmr12.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmr9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmri10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmtt10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmtt9.pfb>
-Output written on 00_CSRF_Ausarbeitung.pdf (6 pages, 282046 bytes).
+Output written on 00_CSRF_Ausarbeitung.pdf (6 pages, 282198 bytes).
 PDF statistics:
- 224 PDF objects out of 1000 (max. 8388607)
- 193 compressed objects within 2 object streams
+ 226 PDF objects out of 1000 (max. 8388607)
+ 195 compressed objects within 2 object streams
  53 named destinations out of 1000 (max. 500000)
  38477 words of extra memory for PDF output out of 42996 (max. 10000000)
 

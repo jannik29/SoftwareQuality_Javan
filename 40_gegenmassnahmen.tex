@@ -43,8 +43,9 @@ GET-Befehle bekommen weiterhin den Cookie angehängt.
 Präventiv sollte das Sitzungs-Cookie nicht zu lange gültig bleiben, das ist zwar kein echter \ac{CSRF}-Schutz,
 verringert aber das Angriffsfenster im Falle, dass der Browser an sich eine Sicherheitslücke aufweist.
 
-\label{sec:csrf_token}
+
 \subsection{Der CSRF-Token}
+\label{sec:csrf_token}
 
 Der \ac{CSRF}-Token ist ein langer Zufallswert, den der Server erzeugt und zur
 Sitzung des Benutzers speichert, siehe \autoref{lst:csrf_example}. Der Token kann entweder direkt mit dem \ac{HTML} versendet werden,
@@ -74,7 +75,7 @@ Beim Absenden kommen Cookie und Token zusammen beim Server an. Er vergleicht den
 Token mit dem für die Session gespeicherten Wert und führt die Aktion nur aus, wenn beide
 übereinstimmen. \autoref{fig:token} stellt eine echte und eine gefälschte
 Anfrage gegenüber. Entscheidend ist der Unterschied zwischen den beiden Werten. Das Cookie legt der
-Browser automatisch bei, den Token muss die Seite selbst mitschicken. Der Angreifer muss diesen Token
+Browser automatisch bei \textcolor{black!55}{(siehe \autoref{sec:einordnung})}, den Token muss die Seite selbst mitschicken. Der Angreifer muss diesen Token
 zusätzlich kennen. Auslesen geht nicht, weil die Same-Origin-Policy des Browsers dies sperrt.
 
 \begin{figure}[htb]\centering
